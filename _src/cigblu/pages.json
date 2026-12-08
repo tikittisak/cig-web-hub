@@ -1,6 +1,6 @@
 {
  "site": "cigblu",
- "checked": "2026-10-27",
+ "checked": "2026-12-08",
  "live_host": "https://web.cigblusolutions.com",
  "final_host": "https://www.cigblu.com",
  "pages": [
@@ -58,7 +58,7 @@
     {
      "p": "P1",
      "who": "IT",
-     "t": "http:// เปิดไม่ได้ (ขึ้น 503 \"No available server\")",
+     "t": "http:// เปิดไม่ได้ (เดิมขึ้น 503 \"No available server\" — เช็ค 2026-12-08 ตอนนี้ขึ้น 404 Not Found แบบข้อความธรรมดา)",
      "do": "ตั้ง redirect http → https ทุก URL",
      "done": "เปิด http://web.cigblusolutions.com/about แล้วถูกส่งไป https://… (301/308)",
      "st": "it"
@@ -1487,14 +1487,6 @@
     {
      "p": "P2",
      "who": "IT",
-     "t": "title มีชื่อแบรนด์ซ้ำ เช่น \"… — CIG BluSolutions — CIG BluSolutions Solutions\"",
-     "do": "ใช้รูปแบบ \"<ชื่อบริการ> | CIG BluSolutions\"",
-     "done": "title ไม่มีชื่อแบรนด์ซ้ำ",
-     "st": "it"
-    },
-    {
-     "p": "P2",
-     "who": "IT",
      "t": "ไม่มี og:url",
      "do": "เพิ่ม og:url (ค่าเดียวกับ canonical)",
      "done": "มี og:url",
@@ -1502,7 +1494,8 @@
     }
    ],
    "fixed": [
-    "หน้าขึ้นเว็บแล้ว (เดิมรอ IT publish)"
+    "หน้าขึ้นเว็บแล้ว (เดิมรอ IT publish)",
+    "title ไม่มีชื่อแบรนด์ซ้ำแล้ว (เช็คเว็บจริง 2026-12-08)"
    ]
   },
   {
@@ -1557,14 +1550,6 @@
     {
      "p": "P2",
      "who": "IT",
-     "t": "title มีชื่อแบรนด์ซ้ำ เช่น \"… — CIG BluSolutions — CIG BluSolutions Solutions\"",
-     "do": "ใช้รูปแบบ \"<ชื่อบริการ> | CIG BluSolutions\"",
-     "done": "title ไม่มีชื่อแบรนด์ซ้ำ",
-     "st": "it"
-    },
-    {
-     "p": "P2",
-     "who": "IT",
      "t": "ไม่มี og:url",
      "do": "เพิ่ม og:url (ค่าเดียวกับ canonical)",
      "done": "มี og:url",
@@ -1572,7 +1557,8 @@
     }
    ],
    "fixed": [
-    "หน้าขึ้นเว็บแล้ว (เดิมรอ IT publish)"
+    "หน้าขึ้นเว็บแล้ว (เดิมรอ IT publish)",
+    "title ไม่มีชื่อแบรนด์ซ้ำแล้ว (เช็คเว็บจริง 2026-12-08)"
    ]
   },
   {
