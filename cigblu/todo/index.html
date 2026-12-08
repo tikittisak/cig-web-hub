@@ -14,397 +14,408 @@
 <main class="wrap">
 <div class="hero">
 <h1>งานที่ต้องทำทั้งหมด</h1>
-<p class="hero-note">ทุกข้อที่ยังไม่เสร็จจากทุกหน้า เรียง P0 → P1 → P2 · กดปุ่มด้านล่างเพื่อดูเฉพาะงานของฝ่ายตัวเอง</p></div>
+<p class="hero-note">แยกเป็น <b>งานก่อน go-live</b> (P0 + P1) และ <b>หลัง go-live</b> (P2) · กดปุ่มด้านล่างเพื่อดูเฉพาะงานของฝ่ายตัวเอง</p></div>
 <div class="filters" id="f"><button data-w="" class="on">ทั้งหมด (52)</button>
-<button data-w="IT">IT (37)</button>
-<button data-w="MKT">MKT (22)</button>
-<button data-w="Sales">Sales (4)</button>
-<button data-w="Eng/QA">Eng/QA (4)</button>
-<button data-w="Ti">Ti (6)</button>
+<button data-w="IT">IT (20)</button>
+<button data-w="MKT">MKT (21)</button>
+<button data-w="other">อื่นๆ (11)</button>
 </div>
-<section class="block"><h2><span class="num">P0</span> ต้องแก้ก่อนเปิดตัว <span class="hint">5 ข้อ</span></h2>
-<div class="todo-row" data-who="IT"><div class="ci high">
-<div class="ci-top"><span class="sev high">P0 · ต้องแก้ก่อนเปิดตัว</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<h2 class="grp">🎯 ก่อน go-live <span class="hint">21 ข้อ</span></h2>
+<section class="block todo-team" data-who="IT"><h2><span class="badge owner-it">IT</span> <span class="hint">12 ข้อ</span></h2>
+<div class="todo-row"><div class="ci high">
+<div class="ci-top"><span class="sev high">P0 · ด่วน — ต้องแก้ก่อน go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
 <p class="ci-page"><a href="../site-wide/index.html">ทั้งเว็บ (ทุกหน้า)</a></p>
 <div class="ci-title">เว็บทดสอบใหม่ webtest.cigblusolutions.com ตั้ง noindex แล้ว แต่เว็บทดสอบเดิม web.cigblusolutions.com (เวอร์ชันเก่า มีหน้า template, โน้ตภายใน) ยังเปิดให้ Google เก็บ index อยู่</div>
 <p><b>ทำ:</b> ปิด web.cigblusolutions.com: redirect 301 ทุก URL ไป webtest.cigblusolutions.com (ใช้ตาราง redirect ในหน้า &quot;แผนที่ URL&quot;) หรือใส่ header <code>X-Robots-Tag: noindex</code> · ส่วน webtest มี robots.txt <code>Disallow: /</code> ด้วย — ถ้า Google เคยเก็บไว้แล้วจะมองไม่เห็น noindex ให้เหลือแค่ header noindex พอ</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> <code>curl -sI https://web.cigblusolutions.com/</code> ได้ 301 ไป webtest หรือมี <code>X-Robots-Tag: noindex</code></p>
 <p class="why">ทำไม: ถ้าปล่อยไว้ พอย้ายไป www.cigblu.com จะมีเนื้อหาซ้ำ 2 โดเมนแย่งอันดับกันเอง</p>
 </div></div>
-<div class="todo-row" data-who="IT MKT Sales Eng/QA Ti"><div class="ci high">
-<div class="ci-top"><span class="sev high">P0 · ต้องแก้ก่อนเปิดตัว</span><span class="who">ใครทำ: ทุกฝ่าย</span><span class="stt hold">รอตัดสินใจ: ทุกฝ่าย</span></div>
-<p class="ci-page"><a href="../site-wide/index.html">ทั้งเว็บ (ทุกหน้า)</a></p>
-<div class="ci-title">ยังไม่มีการอนุมัติเปิดตัวร่วมกัน</div>
-<p><b>ทำ:</b> ปิด P0 ทุกข้อในหน้า &quot;งานที่ต้องทำ&quot; แล้วให้ MKT / IT / Engineering-QA / Sales ลงชื่อ + วันที่อนุมัติ</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> มีชื่อผู้อนุมัติครบ 4 ฝ่ายพร้อมวันที่ ในตารางความพร้อมเปิดตัวบน Dashboard</p>
-<p class="why">ทำไม: ตามรายงานทบทวนเว็บ 26 ต.ค. 2569 — ห้ามถือว่า &quot;รอทดสอบ&quot; เท่ากับผ่าน</p>
-</div></div>
-<div class="todo-row" data-who="IT Sales"><div class="ci high">
-<div class="ci-top"><span class="sev high">P0 · ต้องแก้ก่อนเปิดตัว</span><span class="who">ใครทำ: IT + Sales</span><span class="stt wait">รอทดสอบ</span></div>
+<div class="todo-row"><div class="ci high">
+<div class="ci-top"><span class="sev high">P0 · ด่วน — ต้องแก้ก่อน go-live</span><span class="who">ใครทำ: IT + Sales</span><span class="stt wait">รอทดสอบ</span></div>
 <p class="ci-page"><a href="../contact/index.html">Contact</a></p>
 <div class="ci-title">ฟอร์มแก้โค้ดแล้ว (ปุ่ม Submit เป็น type=&quot;submit&quot;) แต่ยังไม่มีหลักฐานว่าส่งถึงคนรับจริง</div>
 <p><b>ทำ:</b> IT ทดสอบส่งฟอร์มจาก webtest ทุกแผนก (Sales, Engineering, HR, Investor Relations, General) แล้วให้ผู้รับแต่ละแผนกยืนยันว่าได้รับ · เก็บ screenshot อีเมลที่ได้</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> มีหลักฐานจากหน้าจอผู้ส่ง + กล่องรับ/CRM ของทุก Department พร้อมวันเวลาและชื่อ Sales ที่ยืนยัน</p>
 <p class="why">ทำไม: IT แจ้งว่ากำลังทำ (2026-10-27) · ห้ามเปิดรับ lead หรือทำแคมเปญจนกว่าข้อนี้จะผ่าน</p>
 </div></div>
-<div class="todo-row" data-who="Ti"><div class="ci high">
-<div class="ci-top"><span class="sev high">P0 · ต้องแก้ก่อนเปิดตัว</span><span class="who">ใครทำ: Ti + DPO</span><span class="stt hold">รอตัดสินใจ: Ti</span></div>
-<p class="ci-page"><a href="../privacy-policy/index.html">Privacy Policy</a></p>
-<div class="ci-title">ร่างพร้อมแล้ว แต่ยังมีช่อง [TBC] และยังไม่ได้ตรวจ</div>
-<p><b>ทำ:</b> กรอก [TBC]: ชื่อนิติบุคคล + เลขทะเบียน, DPO + อีเมล privacy, ระยะเก็บ log, ระบบที่ฟอร์มใช้ · ให้ DPO (ตามนโยบายกลุ่ม = ผจก.ฝ่ายทรัพยากรบุคคลและธุรการ) หรือฝ่ายกฎหมายตรวจ · แนะนำทำฉบับภาษาไทยด้วย</p>
-<p class="files"><b>ไฟล์:</b> <a class="dl private" href="https://github.com/tikittisak/cib-website/blob/master/site/pages/legal/privacy-policy-draft.md" target="_blank" rel="noopener">🔒 ร่าง privacy-policy-draft.md (repo private)</a></p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> มีผู้อนุมัติ + วันที่ และไม่เหลือ [TBC]</p>
-</div></div>
-<div class="todo-row" data-who="IT"><div class="ci high">
-<div class="ci-top"><span class="sev high">P0 · ต้องแก้ก่อนเปิดตัว</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<div class="todo-row"><div class="ci high">
+<div class="ci-top"><span class="sev high">P0 · ด่วน — ต้องแก้ก่อน go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
 <p class="ci-page"><a href="../privacy-policy/index.html">Privacy Policy</a></p>
 <div class="ci-title">footer มีคำว่า Privacy Policy แต่เป็นข้อความธรรมดา ไม่ใช่ลิงก์ และหน้า /privacy-policy ตอบ 404</div>
 <p><b>ทำ:</b> หลังร่างได้อนุมัติ: สร้างหน้า /privacy-policy · ทำ footer เป็นลิงก์จริง (กด Tab ถึงได้) · ลิงก์จากช่องยินยอมในฟอร์ม Contact</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> กดลิงก์ใน footer แล้วเปิดหน้า Privacy Policy ได้</p>
 </div></div>
-</section>
-<section class="block"><h2><span class="num">P1</span> แก้ก่อนโปรโมต <span class="hint">17 ข้อ</span></h2>
-<div class="todo-row" data-who="IT"><div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<div class="todo-row"><div class="ci med">
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
 <p class="ci-page"><a href="../site-wide/index.html">ทั้งเว็บ (ทุกหน้า)</a></p>
-<div class="ci-title">วันย้ายโดเมน: www.cigblu.com ยังส่งไปเว็บเก่า (WordPress)</div>
-<p><b>ทำ:</b> วัน cutover: ชี้ www.cigblu.com มาเว็บใหม่ · web.cigblusolutions.com/* → redirect ไป www.cigblu.com/* (path เดิม) · ตั้ง redirect URL เว็บเก่าทั้ง ~60 อัน ตามตารางในหน้า &quot;แผนที่ URL&quot;</p>
-<p class="files"><b>ไฟล์:</b> <a class="dl" href="../url-map/index.html#old-site" download>⬇ แผนที่ URL › redirect เว็บเก่า</a></p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> URL เว็บเก่าทุกอันในตาราง redirect ไปหน้าที่ถูกต้อง (ไม่ใช่หน้าแรกทั้งหมด)</p>
+<div class="ci-title">http:// ส่งไป https:// แล้ว แต่ใช้ 307 (ชั่วคราว) — Google จะไม่ย้ายคะแนนไป https</div>
+<p><b>ทำ:</b> เปลี่ยน redirect http → https เป็น 301 หรือ 308</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> เปิด http://web.cigblusolutions.com/about แล้วถูกส่งไป https://… (301/308)</p>
+<p class="why">ทำไม: ย้ายโดเมนวันไหน Google ต้องเห็น redirect ถาวร</p>
 </div></div>
-<div class="todo-row" data-who="IT Sales"><div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: Sales → IT</span><span class="stt hold">รอตัดสินใจ: Sales</span></div>
-<p class="ci-page"><a href="../site-wide/index.html">ทั้งเว็บ (ทุกหน้า)</a></p>
-<div class="ci-title">อีเมลยังใช้ 2 โดเมน: footer ทุกหน้าใช้ contact@cigblusolutions.com แต่หน้า Contact ยังมี contact@cigblu.com</div>
-<p><b>ทำ:</b> Sales เลือกอีเมลหลัก + ผู้รับสำรอง → IT ตรวจว่า alias/forwarding ส่งถึงจริงทั้ง 2 โดเมน → แก้ข้อความและ mailto ทุกจุดให้เหมือนกัน</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> ส่งอีเมลทดสอบถึงทุกที่อยู่ที่แสดงบนเว็บแล้วมีคนได้รับ (เก็บหลักฐาน)</p>
-</div></div>
-<div class="todo-row" data-who="IT"><div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอทดสอบ</span></div>
+<div class="todo-row"><div class="ci med">
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอทดสอบ</span></div>
 <p class="ci-page"><a href="../site-wide/index.html">ทั้งเว็บ (ทุกหน้า)</a></p>
 <div class="ci-title">ยังไม่ได้ทดสอบความเร็ว / มือถือ / การใช้งานด้วยคีย์บอร์ด / SEO + AI crawler</div>
 <p><b>ทำ:</b> ทำตาม &quot;คู่มือ IT&quot; ทีละข้อ (มีวิธีเปิดเครื่องมือ, จุดที่ต้องดู และเกณฑ์ผ่านทุกข้อ) กับ 6 หน้าที่ระบุ แล้วกรอกผลในตารางท้ายคู่มือ</p>
 <p class="files"><b>ไฟล์:</b> <a class="dl" href="../guide-it/index.html">📄 คู่มือ IT: ทดสอบ + SEO/AI crawler</a></p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> มีตารางผลครบ 6 หน้า: LCP ≤ 2.5s, CLS ≤ 0.1, TBT ≤ 200ms, Accessibility ≥ 90, ไม่ล้นแนวนอนที่ 360px — พร้อม screenshot</p>
 </div></div>
-<div class="todo-row" data-who="IT MKT"><div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: MKT → IT</span><span class="stt hold">รอตัดสินใจ: MKT</span></div>
-<p class="ci-page"><a href="../site-wide/index.html">ทั้งเว็บ (ทุกหน้า)</a></p>
-<div class="ci-title">โหลดฟอนต์ 7 ตระกูล (Staatliches, Urbanist, Afacad, Outfit, Jaro, Inter + Noto Sans Thai ที่เพิ่มมาสำหรับภาษาไทย) preload 16 ไฟล์ — ทำให้หน้าโหลดช้า</div>
-<p><b>ทำ:</b> MKT/ดีไซน์เลือก 2 ตระกูล (หัวข้อ 1 + เนื้อหา 1) → IT ลบตัวที่เหลือ · ใช้ next/font กับ <code>display: &quot;swap&quot;</code></p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> View Source แล้วเจอไฟล์ .woff2 ไม่เกิน 4 ไฟล์</p>
-</div></div>
-<div class="todo-row" data-who="IT"><div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<div class="todo-row"><div class="ci med">
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
 <p class="ci-page"><a href="../site-wide/index.html">ทั้งเว็บ (ทุกหน้า)</a></p>
 <div class="ci-title">ยังไม่มีแผนสำรองข้อมูล / ย้อนกลับ และผู้ดูแลหลังเปิดตัว</div>
 <p><b>ทำ:</b> เขียนวิธี rollback ถ้า deploy มีปัญหา + ระบุชื่อผู้ดูแลเว็บหลังเปิดตัว</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> มีเอกสาร rollback ที่ทดลองทำแล้ว 1 ครั้ง + ชื่อผู้ดูแล</p>
 </div></div>
-<div class="todo-row" data-who="IT"><div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<div class="todo-row"><div class="ci med">
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
 <p class="ci-page"><a href="../site-wide/index.html">ทั้งเว็บ (ทุกหน้า)</a></p>
 <div class="ci-title">หน้า family 3 หน้ามี canonical ชี้ URL เก่า: /products/coil-coatings → /products/special-coating, /products/refrigeration/air-cooled-condensers → …/air-cooled-condenser, /products/refrigeration/unit-coolers → …/unit-cooler</div>
 <p><b>ทำ:</b> แก้ canonical และ og:url ของ 3 หน้านี้ให้เป็น URL ใหม่ของหน้านั้นเอง</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> canonical ของทุกหน้าใน sitemap = URL ของหน้านั้น</p>
 <p class="why">ทำไม: canonical ชี้ URL ที่ redirect ออกไป Google จะสับสนว่าหน้าไหนคือหน้าหลัก</p>
 </div></div>
-<div class="todo-row" data-who="IT"><div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<div class="todo-row"><div class="ci med">
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
 <p class="ci-page"><a href="../site-wide/index.html">ทั้งเว็บ (ทุกหน้า)</a></p>
 <div class="ci-title">breadcrumb แสดงคำว่า <code>&amp;nbsp;</code> เป็นตัวอักษรบนหน้า (เช่น Home &amp;nbsp;/&amp;nbsp; Solutions) — เจอ 35 หน้า: หน้ารุ่นสินค้าทุกหน้า, หน้าบริการ 4 หน้า, บทความ, Careers</div>
 <p><b>ทำ:</b> ใน component breadcrumb ใช้ตัวอักษร non-breaking space จริง (<code>\u00A0</code>) หรือ <code>{&#x27;\u00A0/\u00A0&#x27;}</code> แทนการเขียนข้อความ <code>&amp;nbsp;</code> ใน string</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> breadcrumb อ่านเป็น Home / Solutions / … ไม่มีคำว่า &amp;nbsp;</p>
 </div></div>
-<div class="todo-row" data-who="IT"><div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<div class="todo-row"><div class="ci med">
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
 <p class="ci-page"><a href="../navigation/index.html">เมนูเว็บ (Navigation) + footer + breadcrumb</a></p>
 <div class="ci-title">เมนูย่อยระหว่าง family (quick-nav) ยังไม่มี Marine ในบางหน้า (เช่น /products/refrigeration) — หน้า Coil มีแล้ว</div>
 <p><b>ทำ:</b> เพิ่มลิงก์ Marine ในเมนูย่อยของ Refrigeration, Coil coatings, Air handling units</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> ทุกหน้า family มีลิงก์ครบ 5 family</p>
 </div></div>
-<div class="todo-row" data-who="Ti"><div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: Ti</span><span class="stt hold">รอตัดสินใจ: Ti</span></div>
-<p class="ci-page"><a href="../home/index.html">Home</a></p>
-<div class="ci-title">เมนู &quot;Engineering&quot; กดแล้วไม่ไปไหน (หน้ายังไม่มี — รอเนื้อหาจาก MKT)</div>
-<p><b>ทำ:</b> ตัดสินใจ: ซ่อนเมนูนี้ไว้ก่อนจนกว่าหน้าจะพร้อม หรือคงไว้ (แนะนำ: ซ่อนไว้ก่อน)</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> เมนูทุกอันกดแล้วไปหน้าที่มีอยู่จริง</p>
-</div></div>
-<div class="todo-row" data-who="IT"><div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<div class="todo-row"><div class="ci med">
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
 <p class="ci-page"><a href="../products/index.html">Products (ภาพรวม)</a></p>
 <div class="ci-title">รูปตาราง OEM logo ไม่ขึ้น (next/image ตอบ 400)</div>
 <p><b>ทำ:</b> เปลี่ยนชื่อไฟล์ให้ไม่มีวงเล็บ/จุลภาค/… เช่น <code>oem-logo-grid.webp</code> แล้วแก้ path ในโค้ด</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> รูป OEM logo grid แสดงบนเว็บ</p>
 </div></div>
-<div class="todo-row" data-who="Eng/QA Ti"><div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: Ti + Eng/QA</span><span class="stt hold">รอตัดสินใจ: Ti</span></div>
-<p class="ci-page"><a href="../products/coil-heat-exchanger/tube-in-tube-condenser/index.html">Tube in Tube Condenser (TTC Series) — draft</a></p>
-<div class="ci-title">เนื้อหา draft ยังไม่ได้ sign-off (ทุกตัวเลขถอดจาก spec sheet PDF เท่านั้น)</div>
-<p><b>ทำ:</b> Ti / Engineering ตรวจว่าครบและตรงกับที่ต้องการสื่อสาร แล้วแจ้ง IT สร้างหน้าจริง</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> มีชื่อผู้อนุมัติเนื้อหา + วันที่</p>
+<div class="todo-row"><div class="ci med">
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<p class="ci-page"><a href="../terms-of-use/index.html">Terms of Use</a></p>
+<div class="ci-title">footer สะกด &quot;Terms of Use&quot; ถูกแล้ว แต่ยังเป็นข้อความธรรมดา ไม่ใช่ลิงก์ และหน้า /terms-of-use ตอบ 404</div>
+<p><b>ทำ:</b> แก้เป็น &quot;Terms of Use&quot; · ทำเป็นลิงก์ไป /terms-of-use · สร้างหน้าหลังร่างได้อนุมัติ</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> กดลิงก์ใน footer แล้วเปิดหน้า Terms of Use ได้</p>
 </div></div>
-<div class="todo-row" data-who="IT"><div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
-<p class="ci-page"><a href="../products/coil-heat-exchanger/tube-in-tube-condenser/index.html">Tube in Tube Condenser (TTC Series) — draft</a></p>
-<div class="ci-title">ยังไม่มีหน้าบนเว็บ</div>
-<p><b>ทำ:</b> หลังเนื้อหาได้ sign-off: สร้างหน้าที่ /products/coil-heat-exchanger/tube-in-tube-condenser และลิงก์จากหน้า family Coil</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> หน้าเปิดได้ 200 และอยู่ใน sitemap</p>
+<div class="todo-row"><div class="ci med">
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<p class="ci-page"><a href="../site-wide/index.html">ทั้งเว็บ (ทุกหน้า)</a></p>
+<div class="ci-title">วันย้ายโดเมน: www.cigblu.com ยังส่งไปเว็บเก่า (WordPress)</div>
+<p><b>ทำ:</b> วัน cutover: ชี้ www.cigblu.com มาเว็บใหม่ · web.cigblusolutions.com/* → redirect ไป www.cigblu.com/* (path เดิม) · ตั้ง redirect URL เว็บเก่าทั้ง ~60 อัน ตามตารางในหน้า &quot;แผนที่ URL&quot;</p>
+<p class="files"><b>ไฟล์:</b> <a class="dl" href="../url-map/index.html#old-site" download>⬇ แผนที่ URL › redirect เว็บเก่า</a></p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> URL เว็บเก่าทุกอันในตาราง redirect ไปหน้าที่ถูกต้อง (ไม่ใช่หน้าแรกทั้งหมด)</p>
 </div></div>
-<div class="todo-row" data-who="MKT"><div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: MKT</span><span class="stt hold">รอตัดสินใจ: MKT</span></div>
+</section>
+<section class="block todo-team" data-who="MKT"><h2><span class="badge owner-cpk">MKT</span> <span class="hint">3 ข้อ</span></h2>
+<div class="todo-row"><div class="ci med">
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: MKT → IT</span><span class="stt hold">รอตัดสินใจ: MKT</span></div>
+<p class="ci-page"><a href="../site-wide/index.html">ทั้งเว็บ (ทุกหน้า)</a></p>
+<div class="ci-title">เว็บใหม่ยังไม่มี analytics (ไม่มี GA4 / Google Ads tag)</div>
+<p><b>ทำ:</b> MKT ตัดสินใจว่าจะติด GA4 ไหม · ถ้าติด: IT ใส่ tag + event &quot;กดขอราคา&quot; และ &quot;ส่งฟอร์มสำเร็จ&quot; (ห้ามส่งข้อมูลส่วนตัวใน event) · ถ้า tag ตั้ง cookie ต้องมี cookie banner และแก้ Privacy Policy ข้อ 6</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> เห็นข้อมูลใน GA4 Realtime เมื่อเปิดเว็บ และนับ lead ไม่ซ้ำ</p>
+<p class="why">ทำไม: ต้องวัด lead และ traffic ได้ตั้งแต่วันแรกที่เปิด</p>
+</div></div>
+<div class="todo-row"><div class="ci med">
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: MKT</span><span class="stt wait">รอ MKT</span></div>
+<p class="ci-page"><a href="../home/index.html">Home</a></p>
+<div class="ci-title">favicon เปลี่ยนเป็นไอคอนใบไม้+สายฟ้า (192×192) แล้ว — ต้องยืนยันว่าเป็นสัญลักษณ์แบรนด์ที่ถูกต้อง</div>
+<p><b>ทำ:</b> MKT ดู favicon บน webtest.cigblusolutions.com ถ้าไม่ใช่สัญลักษณ์แบรนด์ ส่งไฟล์โลโก้ให้ IT</p>
+<p class="files"><b>ไฟล์:</b> <a class="dl" href="../home/files/favicon/favicon.ico" download>⬇ favicon.ico</a> <a class="dl" href="../home/files/favicon/apple-touch-icon.png" download>⬇ apple-touch-icon.png</a> <a class="dl" href="../home/files/favicon/icon-192.png" download>⬇ icon-192.png</a> <a class="dl" href="../home/files/favicon/icon-512.png" download>⬇ icon-512.png</a></p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> MKT ยืนยันว่า favicon ถูกต้อง</p>
+<p class="why">ทำไม: เป็นสิ่งแรกที่เห็นในแท็บ browser และผลค้นหา Google</p>
+</div></div>
+<div class="todo-row"><div class="ci med">
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: MKT</span><span class="stt hold">รอตัดสินใจ: MKT</span></div>
 <p class="ci-page"><a href="../products/refrigeration/cooling-generation/index.html">Cooling Generation (หน้ากลุ่มย่อย — รอตั้งชื่อ)</a></p>
 <div class="ci-title">ชื่อ &quot;Cooling Generation&quot; เป็นศัพท์ภายใน — ใช้เป็น URL ไม่ได้</div>
 <p><b>ทำ:</b> MKT ตั้งชื่อหน้า (เนื้อหาคือแพลตฟอร์มทำความเย็น commercial/industrial และสารทำความเย็น GWP ต่ำ) — ข้อเสนอ: &quot;Refrigeration Systems&quot; → URL /products/refrigeration/refrigeration-systems</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> มีชื่อหน้า + URL ที่ตกลงแล้ว</p>
 </div></div>
-<div class="todo-row" data-who="MKT"><div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: MKT</span><span class="stt wait">รอ MKT</span></div>
-<p class="ci-page"><a href="../engineering/index.html">Engineering</a></p>
-<div class="ci-title">ยังไม่มีเนื้อหา</div>
-<p><b>ทำ:</b> MKT ส่งเนื้อหาให้ IT สร้างหน้าที่ /engineering</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> หน้าเปิดได้ 200</p>
+</section>
+<section class="block todo-team" data-who="other"><h2><span class="badge owner-itcpk">อื่นๆ — Ti · Sales · Eng/QA · ทุกฝ่าย</span> <span class="hint">6 ข้อ</span></h2>
+<div class="todo-row"><div class="ci high">
+<div class="ci-top"><span class="sev high">P0 · ด่วน — ต้องแก้ก่อน go-live</span><span class="who">ใครทำ: Ti + DPO</span><span class="stt hold">รอตัดสินใจ: Ti</span></div>
+<p class="ci-page"><a href="../privacy-policy/index.html">Privacy Policy</a></p>
+<div class="ci-title">ร่างพร้อมแล้ว แต่ยังมีช่อง [TBC] และยังไม่ได้ตรวจ</div>
+<p><b>ทำ:</b> กรอก [TBC]: ชื่อนิติบุคคล + เลขทะเบียน, DPO + อีเมล privacy, ระยะเก็บ log, ระบบที่ฟอร์มใช้ · ให้ DPO (ตามนโยบายกลุ่ม = ผจก.ฝ่ายทรัพยากรบุคคลและธุรการ) หรือฝ่ายกฎหมายตรวจ · แนะนำทำฉบับภาษาไทยด้วย</p>
+<p class="files"><b>ไฟล์:</b> <a class="dl private" href="https://github.com/tikittisak/cib-website/blob/master/site/pages/legal/privacy-policy-draft.md" target="_blank" rel="noopener">🔒 ร่าง privacy-policy-draft.md (repo private)</a></p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> มีผู้อนุมัติ + วันที่ และไม่เหลือ [TBC]</p>
 </div></div>
-<div class="todo-row" data-who="Ti"><div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: Ti</span><span class="stt hold">รอตัดสินใจ: Ti</span></div>
+<div class="todo-row"><div class="ci med">
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: Sales → IT</span><span class="stt hold">รอตัดสินใจ: Sales</span></div>
+<p class="ci-page"><a href="../site-wide/index.html">ทั้งเว็บ (ทุกหน้า)</a></p>
+<div class="ci-title">อีเมลยังใช้ 2 โดเมน: footer ทุกหน้าใช้ contact@cigblusolutions.com แต่หน้า Contact ยังมี contact@cigblu.com</div>
+<p><b>ทำ:</b> Sales เลือกอีเมลหลัก + ผู้รับสำรอง → IT ตรวจว่า alias/forwarding ส่งถึงจริงทั้ง 2 โดเมน → แก้ข้อความและ mailto ทุกจุดให้เหมือนกัน</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> ส่งอีเมลทดสอบถึงทุกที่อยู่ที่แสดงบนเว็บแล้วมีคนได้รับ (เก็บหลักฐาน)</p>
+</div></div>
+<div class="todo-row"><div class="ci med">
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: Ti</span><span class="stt hold">รอตัดสินใจ: Ti</span></div>
+<p class="ci-page"><a href="../home/index.html">Home</a></p>
+<div class="ci-title">เมนู &quot;Engineering&quot; กดแล้วไม่ไปไหน (หน้ายังไม่มี — รอเนื้อหาจาก MKT)</div>
+<p><b>ทำ:</b> Ti เลือก: (ก) ซ่อนเมนู Engineering จนกว่า MKT จะมีเนื้อหา (แนะนำ — เปิดตัวได้ทันที) หรือ (ข) รอเนื้อหาก่อนเปิดตัว · ถ้าเลือก (ก) IT เอาเมนูออก</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> เมนู Engineering ไม่อยู่บนเว็บ หรือกดแล้วไปหน้าที่มีเนื้อหาจริง</p>
+</div></div>
+<div class="todo-row"><div class="ci med">
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: Ti</span><span class="stt hold">รอตัดสินใจ: Ti</span></div>
 <p class="ci-page"><a href="../careers/index.html">Careers</a></p>
 <div class="ci-title">หน้า Careers อยู่ใน sitemap แล้ว แต่ยังไม่อยู่ในเมนู — ยังไม่มีประกาศงานจริง</div>
 <p><b>ทำ:</b> ตัดสินใจกับ HR: เปิดหน้า Careers ตอนเปิดตัวไหม (ถ้าเปิด ต้องมีประกาศจริงอย่างน้อย 1 ตำแหน่ง + ใส่เมนู + sitemap)</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> มีคำตอบ เปิด/ไม่เปิด</p>
 </div></div>
-<div class="todo-row" data-who="Ti"><div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: Ti</span><span class="stt hold">รอตัดสินใจ: Ti</span></div>
+<div class="todo-row"><div class="ci med">
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: Ti</span><span class="stt hold">รอตัดสินใจ: Ti</span></div>
 <p class="ci-page"><a href="../terms-of-use/index.html">Terms of Use</a></p>
 <div class="ci-title">ร่างพร้อมแล้ว แต่ยังมีช่อง [TBC] และยังไม่ได้ตรวจ</div>
 <p><b>ทำ:</b> ยืนยันเครื่องหมายการค้าที่จดทะเบียน (CIG, BluSolutions, D-COAT+, Imvera) + ให้ฝ่ายกฎหมายตรวจ</p>
 <p class="files"><b>ไฟล์:</b> <a class="dl private" href="https://github.com/tikittisak/cib-website/blob/master/site/pages/legal/terms-of-use-draft.md" target="_blank" rel="noopener">🔒 ร่าง terms-of-use-draft.md (repo private)</a></p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> มีผู้อนุมัติ + วันที่ และไม่เหลือ [TBC]</p>
 </div></div>
-<div class="todo-row" data-who="IT"><div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
-<p class="ci-page"><a href="../terms-of-use/index.html">Terms of Use</a></p>
-<div class="ci-title">footer สะกด &quot;Terms of Use&quot; ถูกแล้ว แต่ยังเป็นข้อความธรรมดา ไม่ใช่ลิงก์ และหน้า /terms-of-use ตอบ 404</div>
-<p><b>ทำ:</b> แก้เป็น &quot;Terms of Use&quot; · ทำเป็นลิงก์ไป /terms-of-use · สร้างหน้าหลังร่างได้อนุมัติ</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> กดลิงก์ใน footer แล้วเปิดหน้า Terms of Use ได้</p>
+<div class="todo-row"><div class="ci high">
+<div class="ci-top"><span class="sev high">P0 · ด่วน — ต้องแก้ก่อน go-live</span><span class="who">ใครทำ: ทุกฝ่าย</span><span class="stt hold">รอตัดสินใจ: ทุกฝ่าย</span></div>
+<p class="ci-page"><a href="../site-wide/index.html">ทั้งเว็บ (ทุกหน้า)</a></p>
+<div class="ci-title">ยังไม่มีการอนุมัติเปิดตัวร่วมกัน</div>
+<p><b>ทำ:</b> ปิด P0 ทุกข้อในหน้า &quot;งานที่ต้องทำ&quot; แล้วให้ MKT / IT / Engineering-QA / Sales ลงชื่อ + วันที่อนุมัติ</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> มีชื่อผู้อนุมัติครบ 4 ฝ่ายพร้อมวันที่ ในตารางความพร้อมเปิดตัวบน Dashboard</p>
+<p class="why">ทำไม: ตามรายงานทบทวนเว็บ 26 ต.ค. 2569 — ห้ามถือว่า &quot;รอทดสอบ&quot; เท่ากับผ่าน</p>
 </div></div>
 </section>
-<section class="block"><h2><span class="num">P2</span> ปรับปรุงทีหลังได้ <span class="hint">30 ข้อ</span></h2>
-<div class="todo-row" data-who="IT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
-<p class="ci-page"><a href="../site-wide/index.html">ทั้งเว็บ (ทุกหน้า)</a></p>
-<div class="ci-title">http:// ส่งไป https:// แล้ว แต่ใช้ 307 (ชั่วคราว) — Google จะไม่ย้ายคะแนนไป https</div>
-<p><b>ทำ:</b> เปลี่ยน redirect http → https เป็น 301 หรือ 308</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> เปิด http://web.cigblusolutions.com/about แล้วถูกส่งไป https://… (301/308)</p>
-</div></div>
-<div class="todo-row" data-who="IT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<h2 class="grp">หลัง go-live <span class="hint">31 ข้อ</span></h2>
+<section class="block todo-team" data-who="IT"><h2><span class="badge owner-it">IT</span> <span class="hint">8 ข้อ</span></h2>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
 <p class="ci-page"><a href="../site-wide/index.html">ทั้งเว็บ (ทุกหน้า)</a></p>
 <div class="ci-title">หน้า family และหน้ารวมบางหน้ายังใช้ <code>CIG BLUSOLUTIONS LOGO.png</code> (มีเว้นวรรคในชื่อ) เป็นรูปแชร์ — หน้าแรกเปลี่ยนเป็น og-home.jpg แล้ว</div>
 <p><b>ทำ:</b> เปลี่ยนชื่อเป็น <code>cig-blusolutions-logo.png</code> และแก้ทุกจุดที่อ้างถึง</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> ไม่มีชื่อไฟล์ที่มีเว้นวรรคบนเว็บ</p>
 </div></div>
-<div class="todo-row" data-who="IT MKT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: MKT → IT</span><span class="stt hold">รอตัดสินใจ: MKT</span></div>
-<p class="ci-page"><a href="../site-wide/index.html">ทั้งเว็บ (ทุกหน้า)</a></p>
-<div class="ci-title">เว็บใหม่ยังไม่มี analytics (ไม่มี GA4 / Google Ads tag)</div>
-<p><b>ทำ:</b> MKT ตัดสินใจว่าจะติด GA4 ไหม · ถ้าติด: IT ใส่ tag + event &quot;กดขอราคา&quot; และ &quot;ส่งฟอร์มสำเร็จ&quot; (ห้ามส่งข้อมูลส่วนตัวใน event) · ถ้า tag ตั้ง cookie ต้องมี cookie banner และแก้ Privacy Policy ข้อ 6</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> เห็นข้อมูลใน GA4 Realtime เมื่อเปิดเว็บ และนับ lead ไม่ซ้ำ</p>
-</div></div>
-<div class="todo-row" data-who="IT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
 <p class="ci-page"><a href="../site-wide/index.html">ทั้งเว็บ (ทุกหน้า)</a></p>
 <div class="ci-title">template หน้าเนื้อหา (Insights / Solutions / Projects) มีจุดเล็กๆ: หัวข้อ &quot;On this page&quot; เป็น h4 ก่อน h2, มีจุด &quot;.&quot; เกินหลัง &quot;Message us on Line OA&quot;, ป้ายหมวดเป็นตัวพิมพ์เล็ก (news, case-study)</div>
 <p><b>ทำ:</b> เปลี่ยน &quot;On this page&quot; เป็นข้อความธรรมดา (ไม่ใช่ heading) · ลบจุดเกิน · แสดงป้ายหมวดเป็น News / Case Study / Article</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> หน้าเนื้อหาไม่มี 3 จุดนี้</p>
 </div></div>
-<div class="todo-row" data-who="IT Ti"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: IT → Ti</span><span class="stt hold">รอตัดสินใจ: Ti</span></div>
-<p class="ci-page"><a href="../site-wide/index.html">ทั้งเว็บ (ทุกหน้า)</a></p>
-<div class="ci-title">เว็บมีภาษาไทยแล้ว แต่ใช้ URL เดียวกับภาษาอังกฤษ (สลับด้วย cookie) — Google เห็นแค่ภาษาอังกฤษ และไม่มี hreflang</div>
-<p><b>ทำ:</b> ถ้าต้องการให้หน้าไทยติด Google: ใช้ URL แยก (เช่น /th/…) พร้อม <code>&lt;link rel=&quot;alternate&quot; hreflang=&quot;th&quot;&gt;</code> และ <code>hreflang=&quot;en&quot;</code> ทุกหน้า และใส่หน้าไทยใน sitemap · ถ้าไม่ต้องการ ให้คงไว้แบบนี้</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> Ti เลือกแนวทาง · ถ้าแยก URL: เปิด /th/… ได้ และ hreflang ครบทุกหน้า</p>
-</div></div>
-<div class="todo-row" data-who="IT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
 <p class="ci-page"><a href="../navigation/index.html">เมนูเว็บ (Navigation) + footer + breadcrumb</a></p>
 <div class="ci-title">ไม่มีลิงก์ &quot;Skip to content&quot; สำหรับคนใช้คีย์บอร์ด</div>
 <p><b>ทำ:</b> ใส่ตามข้อ F ด้านล่าง</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> กด Tab ครั้งแรกแล้วเห็น Skip to content</p>
 </div></div>
-<div class="todo-row" data-who="MKT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: MKT</span><span class="stt wait">รอ MKT</span></div>
-<p class="ci-page"><a href="../home/index.html">Home</a></p>
-<div class="ci-title">favicon เปลี่ยนเป็นไอคอนใบไม้+สายฟ้า (192×192) แล้ว — ต้องยืนยันว่าเป็นสัญลักษณ์แบรนด์ที่ถูกต้อง</div>
-<p><b>ทำ:</b> MKT ดู favicon บน webtest.cigblusolutions.com ถ้าไม่ใช่สัญลักษณ์แบรนด์ ส่งไฟล์โลโก้ให้ IT</p>
-<p class="files"><b>ไฟล์:</b> <a class="dl" href="../home/files/favicon/favicon.ico" download>⬇ favicon.ico</a> <a class="dl" href="../home/files/favicon/apple-touch-icon.png" download>⬇ apple-touch-icon.png</a> <a class="dl" href="../home/files/favicon/icon-192.png" download>⬇ icon-192.png</a> <a class="dl" href="../home/files/favicon/icon-512.png" download>⬇ icon-512.png</a></p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> MKT ยืนยันว่า favicon ถูกต้อง</p>
-</div></div>
-<div class="todo-row" data-who="IT MKT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
-<p class="ci-page"><a href="../home/index.html">Home</a></p>
-<div class="ci-title">ข้อความ &quot;RELIABLE PERFORMANCE WITH MEASURABLE ROI&quot; ฝังอยู่ในรูป (Frame 15979.jpg) — Google และ AI อ่านไม่ได้</div>
-<p><b>ทำ:</b> MKT ส่งรูปเวอร์ชันไม่มีตัวหนังสือ → IT วางข้อความเป็น HTML ทับรูป · แก้ alt ให้ตรงกับรูป (ตอนนี้ alt เป็น &quot;Heat Exchanger Special Coating&quot;)</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> ข้อความนี้ select/copy ได้บนเว็บ</p>
-</div></div>
-<div class="todo-row" data-who="MKT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: MKT</span><span class="stt hold">รอตัดสินใจ: MKT</span></div>
-<p class="ci-page"><a href="../home/index.html">Home</a></p>
-<div class="ci-title">ขนาดตัวอักษรการ์ด EC Fan: Figma 13.3px แต่เว็บใช้ 16px</div>
-<p><b>ทำ:</b> ตัดสินใจว่าจะใช้ขนาดไหน (แนะนำ: คง 16px — อ่านบนมือถือง่ายกว่า แล้วแก้ Figma ให้ตรง)</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> Figma กับเว็บใช้ขนาดเดียวกัน</p>
-</div></div>
-<div class="todo-row" data-who="MKT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: MKT</span><span class="stt wait">รอ MKT</span></div>
-<p class="ci-page"><a href="../about/index.html">About us</a></p>
-<div class="ci-title">รูปแชร์ og-about.jpg หนัก 3.2 MB</div>
-<p><b>ทำ:</b> บีบไฟล์ให้ต่ำกว่า 300 KB (ขนาดคงเดิม 1200×630) แล้วส่ง IT วางทับ</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> og-about.jpg ต่ำกว่า 300 KB</p>
-</div></div>
-<div class="todo-row" data-who="Eng/QA"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: Eng/QA</span><span class="stt wait">รอ Eng/QA</span></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
 <p class="ci-page"><a href="../products/coil-heat-exchanger/tube-in-tube-condenser/index.html">Tube in Tube Condenser (TTC Series) — draft</a></p>
-<div class="ci-title">รูปสินค้าตอนนี้เป็นภาพ AI (ไม่ใช่รูปถ่ายจริง) — ขาจับในรูปเป็นขา L ด้านหน้า แต่ภาพลายเส้นใน PDF เป็นแผ่นพาดใต้ขดยื่นออกทั้งสองฝั่ง</div>
-<p><b>ทำ:</b> Eng/QA ดูว่ารูปใช้แทนสินค้าได้ไหม ถ้าไม่ได้ ให้ MKT แก้รูปหรือถ่ายรูปจริงมาแทน (ไฟล์ files/ttc-hero.webp, files/og-ttc.jpg)</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> Eng/QA ตอบว่าใช้ได้ หรือมีรูปใหม่มาแทน</p>
+<div class="ci-title">ยังไม่มีหน้าบนเว็บ</div>
+<p><b>ทำ:</b> หลังเนื้อหาได้ sign-off: สร้างหน้าที่ /products/coil-heat-exchanger/tube-in-tube-condenser และลิงก์จากหน้า family Coil</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> หน้าเปิดได้ 200 และอยู่ใน sitemap</p>
 </div></div>
-<div class="todo-row" data-who="Eng/QA"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: Eng/QA</span><span class="stt wait">รอ Eng/QA</span></div>
-<p class="ci-page"><a href="../products/coil-heat-exchanger/tube-in-tube-condenser/index.html">Tube in Tube Condenser (TTC Series) — draft</a></p>
-<div class="ci-title">ไดอะแกรมมี label ท่อ &quot;Copper 3/4&quot;&quot; และ &quot;Copper 1-1/8&quot;&quot; แต่ไม่ระบุว่าตรงกับรุ่นไหน</div>
-<p><b>ทำ:</b> ยืนยันว่า label ไหนตรงกับคอลัมน์ไหนในตาราง (ถ้าจะแสดง)</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> มีคำตอบจาก Engineering</p>
-</div></div>
-<div class="todo-row" data-who="IT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอทดสอบ</span></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอทดสอบ</span></div>
 <p class="ci-page"><a href="../products/refrigeration/index.html">Refrigeration</a></p>
 <div class="ci-title">หัวข้อ hero แคบไปบนจอใหญ่ (กว้างสุด max-w-2xl)</div>
 <p><b>ทำ:</b> เพิ่มความกว้างสำหรับจอ ≥1280px (เช่น xl:max-w-3xl) แล้วเช็คที่จอ 1920px</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> หัวข้อไม่ตัดบรรทัดเกิน 3 บรรทัดที่จอ 1920px</p>
 </div></div>
-<div class="todo-row" data-who="IT MKT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
-<p class="ci-page"><a href="../products/refrigeration/index.html">Refrigeration</a></p>
-<div class="ci-title">รูปตอนแชร์ลิงก์ (og:image) ยังเป็นโลโก้กลางของเว็บ</div>
-<p><b>ทำ:</b> MKT ทำรูป og ขนาด 1200×630 px ของหน้านี้ → IT ใส่ใน og:image และ twitter:image</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> แชร์ลิงก์ใน LINE/Facebook แล้วเห็นรูปของหน้านี้ ไม่ใช่โลโก้</p>
-</div></div>
-<div class="todo-row" data-who="IT MKT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
-<p class="ci-page"><a href="../products/refrigeration/air-cooled-condensers/index.html">Air-Cooled Condensers (หน้ากลุ่มย่อย)</a></p>
-<div class="ci-title">รูปตอนแชร์ลิงก์ (og:image) ยังเป็นโลโก้กลางของเว็บ</div>
-<p><b>ทำ:</b> MKT ทำรูป og ขนาด 1200×630 px ของหน้านี้ → IT ใส่ใน og:image และ twitter:image</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> แชร์ลิงก์ใน LINE/Facebook แล้วเห็นรูปของหน้านี้ ไม่ใช่โลโก้</p>
-</div></div>
-<div class="todo-row" data-who="IT MKT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
-<p class="ci-page"><a href="../products/refrigeration/unit-coolers/index.html">Unit Coolers (หน้ากลุ่มย่อย)</a></p>
-<div class="ci-title">รูปตอนแชร์ลิงก์ (og:image) ยังเป็นโลโก้กลางของเว็บ</div>
-<p><b>ทำ:</b> MKT ทำรูป og ขนาด 1200×630 px ของหน้านี้ → IT ใส่ใน og:image และ twitter:image</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> แชร์ลิงก์ใน LINE/Facebook แล้วเห็นรูปของหน้านี้ ไม่ใช่โลโก้</p>
-</div></div>
-<div class="todo-row" data-who="IT MKT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
-<p class="ci-page"><a href="../products/refrigeration/cooling-generation/index.html">Cooling Generation (หน้ากลุ่มย่อย — รอตั้งชื่อ)</a></p>
-<div class="ci-title">รูปตอนแชร์ลิงก์ (og:image) ยังเป็นโลโก้กลางของเว็บ</div>
-<p><b>ทำ:</b> MKT ทำรูป og ขนาด 1200×630 px ของหน้านี้ → IT ใส่ใน og:image และ twitter:image</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> แชร์ลิงก์ใน LINE/Facebook แล้วเห็นรูปของหน้านี้ ไม่ใช่โลโก้</p>
-</div></div>
-<div class="todo-row" data-who="IT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอทดสอบ</span></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอทดสอบ</span></div>
 <p class="ci-page"><a href="../products/coil-coatings/index.html">Coil Coatings (เดิม Special Coating)</a></p>
 <div class="ci-title">จอใหญ่: hero แคบ (max-w-2xl) และรูปการ์ดเล็ก (224px)</div>
 <p><b>ทำ:</b> เพิ่มขนาดสำหรับจอ ≥1280px แล้วเช็คที่จอ 1920px</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> เช็คที่ 1920px แล้วสมส่วน</p>
 </div></div>
-<div class="todo-row" data-who="IT MKT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
-<p class="ci-page"><a href="../products/coil-coatings/index.html">Coil Coatings (เดิม Special Coating)</a></p>
-<div class="ci-title">รูปตอนแชร์ลิงก์ (og:image) ยังเป็นโลโก้กลางของเว็บ</div>
-<p><b>ทำ:</b> MKT ทำรูป og ขนาด 1200×630 px ของหน้านี้ → IT ใส่ใน og:image และ twitter:image</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> แชร์ลิงก์ใน LINE/Facebook แล้วเห็นรูปของหน้านี้ ไม่ใช่โลโก้</p>
-</div></div>
-<div class="todo-row" data-who="IT MKT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
-<p class="ci-page"><a href="../products/air-handling-units/index.html">Air Handling Units (เดิม AHU / AC / Fresh Air)</a></p>
-<div class="ci-title">รูปตอนแชร์ลิงก์ (og:image) ยังเป็นโลโก้กลางของเว็บ</div>
-<p><b>ทำ:</b> MKT ทำรูป og ขนาด 1200×630 px ของหน้านี้ → IT ใส่ใน og:image และ twitter:image</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> แชร์ลิงก์ใน LINE/Facebook แล้วเห็นรูปของหน้านี้ ไม่ใช่โลโก้</p>
-</div></div>
-<div class="todo-row" data-who="MKT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: MKT</span><span class="stt wait">รอ MKT</span></div>
-<p class="ci-page"><a href="../products/data-center-cooling/index.html">Data Center Cooling</a></p>
-<div class="ci-title">ยังไม่มีหน้า (เนื้อหายังไม่เสร็จ)</div>
-<p><b>ทำ:</b> เมื่อเนื้อหาพร้อม ส่งให้ IT สร้างหน้าที่ /products/data-center-cooling · ระหว่างนี้ลิงก์ออก imvera.co ได้ตามเดิม</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> หน้าเปิดได้ 200</p>
-</div></div>
-<div class="todo-row" data-who="MKT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: MKT</span><span class="stt wait">รอ MKT</span></div>
-<p class="ci-page"><a href="../solutions/index.html">Solutions</a></p>
-<div class="ci-title">meta description เป็นข้อความกลางของเว็บ (&quot;CIG BluSolutions manufactures heat exchangers…&quot;) ไม่ได้พูดถึงบริการ 4 อย่าง</div>
-<p><b>ทำ:</b> เขียน description ใหม่ให้พูดถึง 4 บริการ (ไม่เกิน 155 ตัวอักษร)</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> description ตรงกับเนื้อหาหน้า</p>
-</div></div>
-<div class="todo-row" data-who="IT MKT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
-<p class="ci-page"><a href="../solutions/index.html">Solutions</a></p>
-<div class="ci-title">ปุ่มการ์ด Featured เขียนว่า &quot;Read the full insight&quot; แต่กดแล้วไปหน้าบริการ (/solutions/coil-replacement-ahu-renovation) ไม่ใช่บทความ</div>
-<p><b>ทำ:</b> ร่างให้ MKT อนุมัติ: ปุ่ม <code>View solution →</code> (แทน &quot;Read the full insight&quot;) — หน้า Insights ใช้ &quot;Read the full insight&quot; ต่อได้เพราะเป็นบทความจริง · MKT ยืนยันแล้ว IT แก้ข้อความปุ่ม</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> ปุ่ม Featured หน้า Solutions เขียนว่า &quot;View solution →&quot;</p>
-</div></div>
-<div class="todo-row" data-who="IT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
 <p class="ci-page"><a href="../solutions/index.html">Solutions</a></p>
 <div class="ci-title">การ์ด Featured เป็น h3 ก่อนจะมี h2</div>
 <p><b>ทำ:</b> ใส่ h2 ก่อน หรือเปลี่ยนการ์ดเป็นข้อความธรรมดา</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> ลำดับหัวข้อ h1 → h2 → h3</p>
 </div></div>
-<div class="todo-row" data-who="IT MKT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
-<p class="ci-page"><a href="../solutions/index.html">Solutions</a></p>
-<div class="ci-title">ไม่มีรูปตอนแชร์ลิงก์ (ไม่มี og:image เลย — แชร์แล้วไม่มีรูป)</div>
-<p><b>ทำ:</b> MKT ทำรูป og ขนาด 1200×630 px ของหน้านี้ → IT ใส่ใน og:image และ twitter:image</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> แชร์ลิงก์ใน LINE/Facebook แล้วเห็นรูปของหน้านี้ ไม่ใช่โลโก้</p>
-</div></div>
-<div class="todo-row" data-who="IT MKT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
-<p class="ci-page"><a href="../projects/index.html">Projects</a></p>
-<div class="ci-title">ไม่มีรูปตอนแชร์ลิงก์ (ไม่มี og:image เลย — แชร์แล้วไม่มีรูป)</div>
-<p><b>ทำ:</b> MKT ทำรูป og ขนาด 1200×630 px ของหน้านี้ → IT ใส่ใน og:image และ twitter:image</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> แชร์ลิงก์ใน LINE/Facebook แล้วเห็นรูปของหน้านี้ ไม่ใช่โลโก้</p>
-</div></div>
-<div class="todo-row" data-who="IT MKT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
-<p class="ci-page"><a href="../insights/index.html">Insights</a></p>
-<div class="ci-title">ไม่มีรูปตอนแชร์ลิงก์ (ไม่มี og:image เลย — แชร์แล้วไม่มีรูป)</div>
-<p><b>ทำ:</b> MKT ทำรูป og ขนาด 1200×630 px ของหน้านี้ → IT ใส่ใน og:image และ twitter:image</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> แชร์ลิงก์ใน LINE/Facebook แล้วเห็นรูปของหน้านี้ ไม่ใช่โลโก้</p>
-</div></div>
-<div class="todo-row" data-who="IT MKT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
-<p class="ci-page"><a href="../insights/news-events/index.html">News &amp; Events</a></p>
-<div class="ci-title">ไม่มีรูปตอนแชร์ลิงก์ (ไม่มี og:image เลย — แชร์แล้วไม่มีรูป)</div>
-<p><b>ทำ:</b> MKT ทำรูป og ขนาด 1200×630 px ของหน้านี้ → IT ใส่ใน og:image และ twitter:image</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> แชร์ลิงก์ใน LINE/Facebook แล้วเห็นรูปของหน้านี้ ไม่ใช่โลโก้</p>
-</div></div>
-<div class="todo-row" data-who="Sales"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: Sales</span><span class="stt hold">รอตัดสินใจ: Sales</span></div>
-<p class="ci-page"><a href="../contact/index.html">Contact</a></p>
-<div class="ci-title">ฟอร์มยังไม่ถามข้อมูลโครงการสำหรับขอราคา</div>
-<p><b>ทำ:</b> Sales เลือกช่องที่จำเป็นจริง (เช่น operating condition, รุ่นสินค้า) และขั้นตอนติดตาม lead</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> มีรายการช่องที่ Sales อนุมัติ</p>
-</div></div>
-<div class="todo-row" data-who="IT"><div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
 <p class="ci-page"><a href="../careers/index.html">Careers</a></p>
 <div class="ci-title">ตัวกรองแผนกมีแค่ &quot;All&quot;</div>
 <p><b>ทำ:</b> ใส่รายชื่อแผนกตามที่ HR ให้</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> ตัวกรองมีแผนกจริง</p>
 </div></div>
 </section>
+<section class="block todo-team" data-who="MKT"><h2><span class="badge owner-cpk">MKT</span> <span class="hint">18 ข้อ</span></h2>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: MKT → IT</span><span class="stt hold">รอตัดสินใจ: MKT</span></div>
+<p class="ci-page"><a href="../site-wide/index.html">ทั้งเว็บ (ทุกหน้า)</a></p>
+<div class="ci-title">โหลดฟอนต์ 7 ตระกูล (Staatliches, Urbanist, Afacad, Outfit, Jaro, Inter + Noto Sans Thai ที่เพิ่มมาสำหรับภาษาไทย) preload 16 ไฟล์ — ทำให้หน้าโหลดช้า</div>
+<p><b>ทำ:</b> MKT/ดีไซน์เลือก 2 ตระกูล (หัวข้อ 1 + เนื้อหา 1) → IT ลบตัวที่เหลือ · ใช้ next/font กับ <code>display: &quot;swap&quot;</code></p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> View Source แล้วเจอไฟล์ .woff2 ไม่เกิน 4 ไฟล์</p>
+<p class="why">ทำไม: ทำหลัง go-live ได้ ยกเว้นผลทดสอบความเร็วก่อนเปิดตัวไม่ผ่าน</p>
+</div></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
+<p class="ci-page"><a href="../home/index.html">Home</a></p>
+<div class="ci-title">ข้อความ &quot;RELIABLE PERFORMANCE WITH MEASURABLE ROI&quot; ฝังอยู่ในรูป (Frame 15979.jpg) — Google และ AI อ่านไม่ได้</div>
+<p><b>ทำ:</b> MKT ส่งรูปเวอร์ชันไม่มีตัวหนังสือ → IT วางข้อความเป็น HTML ทับรูป · แก้ alt ให้ตรงกับรูป (ตอนนี้ alt เป็น &quot;Heat Exchanger Special Coating&quot;)</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> ข้อความนี้ select/copy ได้บนเว็บ</p>
+</div></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: MKT</span><span class="stt hold">รอตัดสินใจ: MKT</span></div>
+<p class="ci-page"><a href="../home/index.html">Home</a></p>
+<div class="ci-title">ขนาดตัวอักษรการ์ด EC Fan: Figma 13.3px แต่เว็บใช้ 16px</div>
+<p><b>ทำ:</b> ตัดสินใจว่าจะใช้ขนาดไหน (แนะนำ: คง 16px — อ่านบนมือถือง่ายกว่า แล้วแก้ Figma ให้ตรง)</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> Figma กับเว็บใช้ขนาดเดียวกัน</p>
+</div></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: MKT</span><span class="stt wait">รอ MKT</span></div>
+<p class="ci-page"><a href="../about/index.html">About us</a></p>
+<div class="ci-title">รูปแชร์ og-about.jpg หนัก 3.2 MB</div>
+<p><b>ทำ:</b> บีบไฟล์ให้ต่ำกว่า 300 KB (ขนาดคงเดิม 1200×630) แล้วส่ง IT วางทับ</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> og-about.jpg ต่ำกว่า 300 KB</p>
+</div></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
+<p class="ci-page"><a href="../products/refrigeration/index.html">Refrigeration</a></p>
+<div class="ci-title">รูปตอนแชร์ลิงก์ (og:image) ยังเป็นโลโก้กลางของเว็บ</div>
+<p><b>ทำ:</b> MKT ทำรูป og ขนาด 1200×630 px ของหน้านี้ → IT ใส่ใน og:image และ twitter:image</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> แชร์ลิงก์ใน LINE/Facebook แล้วเห็นรูปของหน้านี้ ไม่ใช่โลโก้</p>
+</div></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
+<p class="ci-page"><a href="../products/refrigeration/air-cooled-condensers/index.html">Air-Cooled Condensers (หน้ากลุ่มย่อย)</a></p>
+<div class="ci-title">รูปตอนแชร์ลิงก์ (og:image) ยังเป็นโลโก้กลางของเว็บ</div>
+<p><b>ทำ:</b> MKT ทำรูป og ขนาด 1200×630 px ของหน้านี้ → IT ใส่ใน og:image และ twitter:image</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> แชร์ลิงก์ใน LINE/Facebook แล้วเห็นรูปของหน้านี้ ไม่ใช่โลโก้</p>
+</div></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
+<p class="ci-page"><a href="../products/refrigeration/unit-coolers/index.html">Unit Coolers (หน้ากลุ่มย่อย)</a></p>
+<div class="ci-title">รูปตอนแชร์ลิงก์ (og:image) ยังเป็นโลโก้กลางของเว็บ</div>
+<p><b>ทำ:</b> MKT ทำรูป og ขนาด 1200×630 px ของหน้านี้ → IT ใส่ใน og:image และ twitter:image</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> แชร์ลิงก์ใน LINE/Facebook แล้วเห็นรูปของหน้านี้ ไม่ใช่โลโก้</p>
+</div></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
+<p class="ci-page"><a href="../products/refrigeration/cooling-generation/index.html">Cooling Generation (หน้ากลุ่มย่อย — รอตั้งชื่อ)</a></p>
+<div class="ci-title">รูปตอนแชร์ลิงก์ (og:image) ยังเป็นโลโก้กลางของเว็บ</div>
+<p><b>ทำ:</b> MKT ทำรูป og ขนาด 1200×630 px ของหน้านี้ → IT ใส่ใน og:image และ twitter:image</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> แชร์ลิงก์ใน LINE/Facebook แล้วเห็นรูปของหน้านี้ ไม่ใช่โลโก้</p>
+</div></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
+<p class="ci-page"><a href="../products/coil-coatings/index.html">Coil Coatings (เดิม Special Coating)</a></p>
+<div class="ci-title">รูปตอนแชร์ลิงก์ (og:image) ยังเป็นโลโก้กลางของเว็บ</div>
+<p><b>ทำ:</b> MKT ทำรูป og ขนาด 1200×630 px ของหน้านี้ → IT ใส่ใน og:image และ twitter:image</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> แชร์ลิงก์ใน LINE/Facebook แล้วเห็นรูปของหน้านี้ ไม่ใช่โลโก้</p>
+</div></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
+<p class="ci-page"><a href="../products/air-handling-units/index.html">Air Handling Units (เดิม AHU / AC / Fresh Air)</a></p>
+<div class="ci-title">รูปตอนแชร์ลิงก์ (og:image) ยังเป็นโลโก้กลางของเว็บ</div>
+<p><b>ทำ:</b> MKT ทำรูป og ขนาด 1200×630 px ของหน้านี้ → IT ใส่ใน og:image และ twitter:image</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> แชร์ลิงก์ใน LINE/Facebook แล้วเห็นรูปของหน้านี้ ไม่ใช่โลโก้</p>
+</div></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: MKT</span><span class="stt wait">รอ MKT</span></div>
+<p class="ci-page"><a href="../products/data-center-cooling/index.html">Data Center Cooling</a></p>
+<div class="ci-title">ยังไม่มีหน้า (เนื้อหายังไม่เสร็จ)</div>
+<p><b>ทำ:</b> เมื่อเนื้อหาพร้อม ส่งให้ IT สร้างหน้าที่ /products/data-center-cooling · ระหว่างนี้ลิงก์ออก imvera.co ได้ตามเดิม</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> หน้าเปิดได้ 200</p>
+</div></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: MKT</span><span class="stt wait">รอ MKT</span></div>
+<p class="ci-page"><a href="../solutions/index.html">Solutions</a></p>
+<div class="ci-title">meta description เป็นข้อความกลางของเว็บ (&quot;CIG BluSolutions manufactures heat exchangers…&quot;) ไม่ได้พูดถึงบริการ 4 อย่าง</div>
+<p><b>ทำ:</b> เขียน description ใหม่ให้พูดถึง 4 บริการ (ไม่เกิน 155 ตัวอักษร)</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> description ตรงกับเนื้อหาหน้า</p>
+</div></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
+<p class="ci-page"><a href="../solutions/index.html">Solutions</a></p>
+<div class="ci-title">ปุ่มการ์ด Featured เขียนว่า &quot;Read the full insight&quot; แต่กดแล้วไปหน้าบริการ (/solutions/coil-replacement-ahu-renovation) ไม่ใช่บทความ</div>
+<p><b>ทำ:</b> ร่างให้ MKT อนุมัติ: ปุ่ม <code>View solution →</code> (แทน &quot;Read the full insight&quot;) — หน้า Insights ใช้ &quot;Read the full insight&quot; ต่อได้เพราะเป็นบทความจริง · MKT ยืนยันแล้ว IT แก้ข้อความปุ่ม</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> ปุ่ม Featured หน้า Solutions เขียนว่า &quot;View solution →&quot;</p>
+</div></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
+<p class="ci-page"><a href="../solutions/index.html">Solutions</a></p>
+<div class="ci-title">ไม่มีรูปตอนแชร์ลิงก์ (ไม่มี og:image เลย — แชร์แล้วไม่มีรูป)</div>
+<p><b>ทำ:</b> MKT ทำรูป og ขนาด 1200×630 px ของหน้านี้ → IT ใส่ใน og:image และ twitter:image</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> แชร์ลิงก์ใน LINE/Facebook แล้วเห็นรูปของหน้านี้ ไม่ใช่โลโก้</p>
+</div></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
+<p class="ci-page"><a href="../projects/index.html">Projects</a></p>
+<div class="ci-title">ไม่มีรูปตอนแชร์ลิงก์ (ไม่มี og:image เลย — แชร์แล้วไม่มีรูป)</div>
+<p><b>ทำ:</b> MKT ทำรูป og ขนาด 1200×630 px ของหน้านี้ → IT ใส่ใน og:image และ twitter:image</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> แชร์ลิงก์ใน LINE/Facebook แล้วเห็นรูปของหน้านี้ ไม่ใช่โลโก้</p>
+</div></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: MKT</span><span class="stt wait">รอ MKT</span></div>
+<p class="ci-page"><a href="../engineering/index.html">Engineering</a></p>
+<div class="ci-title">ยังไม่มีเนื้อหา</div>
+<p><b>ทำ:</b> MKT ส่งเนื้อหาให้ IT สร้างหน้าที่ /engineering</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> หน้าเปิดได้ 200</p>
+</div></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
+<p class="ci-page"><a href="../insights/index.html">Insights</a></p>
+<div class="ci-title">ไม่มีรูปตอนแชร์ลิงก์ (ไม่มี og:image เลย — แชร์แล้วไม่มีรูป)</div>
+<p><b>ทำ:</b> MKT ทำรูป og ขนาด 1200×630 px ของหน้านี้ → IT ใส่ใน og:image และ twitter:image</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> แชร์ลิงก์ใน LINE/Facebook แล้วเห็นรูปของหน้านี้ ไม่ใช่โลโก้</p>
+</div></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
+<p class="ci-page"><a href="../insights/news-events/index.html">News &amp; Events</a></p>
+<div class="ci-title">ไม่มีรูปตอนแชร์ลิงก์ (ไม่มี og:image เลย — แชร์แล้วไม่มีรูป)</div>
+<p><b>ทำ:</b> MKT ทำรูป og ขนาด 1200×630 px ของหน้านี้ → IT ใส่ใน og:image และ twitter:image</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> แชร์ลิงก์ใน LINE/Facebook แล้วเห็นรูปของหน้านี้ ไม่ใช่โลโก้</p>
+</div></div>
+</section>
+<section class="block todo-team" data-who="other"><h2><span class="badge owner-itcpk">อื่นๆ — Ti · Sales · Eng/QA · ทุกฝ่าย</span> <span class="hint">5 ข้อ</span></h2>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: IT → Ti</span><span class="stt hold">รอตัดสินใจ: Ti</span></div>
+<p class="ci-page"><a href="../site-wide/index.html">ทั้งเว็บ (ทุกหน้า)</a></p>
+<div class="ci-title">เว็บมีภาษาไทยแล้ว แต่ใช้ URL เดียวกับภาษาอังกฤษ (สลับด้วย cookie) — Google เห็นแค่ภาษาอังกฤษ และไม่มี hreflang</div>
+<p><b>ทำ:</b> ถ้าต้องการให้หน้าไทยติด Google: ใช้ URL แยก (เช่น /th/…) พร้อม <code>&lt;link rel=&quot;alternate&quot; hreflang=&quot;th&quot;&gt;</code> และ <code>hreflang=&quot;en&quot;</code> ทุกหน้า และใส่หน้าไทยใน sitemap · ถ้าไม่ต้องการ ให้คงไว้แบบนี้</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> Ti เลือกแนวทาง · ถ้าแยก URL: เปิด /th/… ได้ และ hreflang ครบทุกหน้า</p>
+</div></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: Ti + Eng/QA</span><span class="stt hold">รอตัดสินใจ: Ti</span></div>
+<p class="ci-page"><a href="../products/coil-heat-exchanger/tube-in-tube-condenser/index.html">Tube in Tube Condenser (TTC Series) — draft</a></p>
+<div class="ci-title">เนื้อหา draft ยังไม่ได้ sign-off (ทุกตัวเลขถอดจาก spec sheet PDF เท่านั้น)</div>
+<p><b>ทำ:</b> Ti / Engineering ตรวจว่าครบและตรงกับที่ต้องการสื่อสาร แล้วแจ้ง IT สร้างหน้าจริง</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> มีชื่อผู้อนุมัติเนื้อหา + วันที่</p>
+</div></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: Eng/QA</span><span class="stt wait">รอ Eng/QA</span></div>
+<p class="ci-page"><a href="../products/coil-heat-exchanger/tube-in-tube-condenser/index.html">Tube in Tube Condenser (TTC Series) — draft</a></p>
+<div class="ci-title">รูปสินค้าตอนนี้เป็นภาพ AI (ไม่ใช่รูปถ่ายจริง) — ขาจับในรูปเป็นขา L ด้านหน้า แต่ภาพลายเส้นใน PDF เป็นแผ่นพาดใต้ขดยื่นออกทั้งสองฝั่ง</div>
+<p><b>ทำ:</b> Eng/QA ดูว่ารูปใช้แทนสินค้าได้ไหม ถ้าไม่ได้ ให้ MKT แก้รูปหรือถ่ายรูปจริงมาแทน (ไฟล์ files/ttc-hero.webp, files/og-ttc.jpg)</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> Eng/QA ตอบว่าใช้ได้ หรือมีรูปใหม่มาแทน</p>
+</div></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: Eng/QA</span><span class="stt wait">รอ Eng/QA</span></div>
+<p class="ci-page"><a href="../products/coil-heat-exchanger/tube-in-tube-condenser/index.html">Tube in Tube Condenser (TTC Series) — draft</a></p>
+<div class="ci-title">ไดอะแกรมมี label ท่อ &quot;Copper 3/4&quot;&quot; และ &quot;Copper 1-1/8&quot;&quot; แต่ไม่ระบุว่าตรงกับรุ่นไหน</div>
+<p><b>ทำ:</b> ยืนยันว่า label ไหนตรงกับคอลัมน์ไหนในตาราง (ถ้าจะแสดง)</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> มีคำตอบจาก Engineering</p>
+</div></div>
+<div class="todo-row"><div class="ci low">
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: Sales</span><span class="stt hold">รอตัดสินใจ: Sales</span></div>
+<p class="ci-page"><a href="../contact/index.html">Contact</a></p>
+<div class="ci-title">ฟอร์มยังไม่ถามข้อมูลโครงการสำหรับขอราคา</div>
+<p><b>ทำ:</b> Sales เลือกช่องที่จำเป็นจริง (เช่น operating condition, รุ่นสินค้า) และขั้นตอนติดตาม lead</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> มีรายการช่องที่ Sales อนุมัติ</p>
+</div></div>
+</section>
 <script>
-document.getElementById('f').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-document.querySelectorAll('#f button').forEach(function(x){x.classList.toggle('on',x===b)});var w=b.dataset.w;
-document.querySelectorAll('.todo-row').forEach(function(r){r.style.display=!w||r.dataset.who.split(' ').indexOf(w)>=0?'':'none'})});
+function pick(w){document.querySelectorAll('#f button').forEach(function(x){x.classList.toggle('on',x.dataset.w===w)});
+document.querySelectorAll('.todo-team').forEach(function(r){r.style.display=!w||r.dataset.who===w?'':'none'})}
+document.getElementById('f').addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(b.dataset.w)});
+if(location.hash)pick(location.hash.slice(1));
 </script>
 <footer class="scaffold-foot">เช็คเว็บจริง 2026-12-08</footer>
 </main>

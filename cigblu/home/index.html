@@ -13,7 +13,7 @@
 
 <main class="wrap">
 <div class="hero">
-<div class="hero-badges"><span class="badge owner-it">IT</span><span class="pill st-wip">รอแก้ 1 จุด</span></div>
+<div class="hero-badges"><span class="badge owner-it">IT</span><span class="pill st-wip">รอแก้ 2 จุด</span></div>
 <h1>Home</h1>
 <p class="hero-urls">URL ตอนนี้: <a class="url" href="https://webtest.cigblusolutions.com/" target="_blank" rel="noopener">/ ↗</a></p>
 <p class="hero-note">หน้าแรก — IT สร้างเอง</p>
@@ -21,26 +21,27 @@
 <section class="block"><h2><span class="num">1</span> ต้องทำอะไร <span class="hint">เช็คเว็บจริง 2026-12-08</span></h2>
 <p class="legend"><b>P0</b> ต้องแก้ก่อนเปิดตัว/ก่อนรับ lead · <b>P1</b> แก้ก่อนโปรโมตวงกว้าง · <b>P2</b> ปรับปรุงทีหลังได้ — แต่ละข้อบอก <b>ใครทำ</b> · <b>ทำอะไร</b> · <b>ไฟล์</b> · <b>เสร็จเมื่อไร</b></p>
 <div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: Ti</span><span class="stt hold">รอตัดสินใจ: Ti</span></div>
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: Ti</span><span class="stt hold">รอตัดสินใจ: Ti</span></div>
 <div class="ci-title">เมนู &quot;Engineering&quot; กดแล้วไม่ไปไหน (หน้ายังไม่มี — รอเนื้อหาจาก MKT)</div>
-<p><b>ทำ:</b> ตัดสินใจ: ซ่อนเมนูนี้ไว้ก่อนจนกว่าหน้าจะพร้อม หรือคงไว้ (แนะนำ: ซ่อนไว้ก่อน)</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> เมนูทุกอันกดแล้วไปหน้าที่มีอยู่จริง</p>
+<p><b>ทำ:</b> Ti เลือก: (ก) ซ่อนเมนู Engineering จนกว่า MKT จะมีเนื้อหา (แนะนำ — เปิดตัวได้ทันที) หรือ (ข) รอเนื้อหาก่อนเปิดตัว · ถ้าเลือก (ก) IT เอาเมนูออก</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> เมนู Engineering ไม่อยู่บนเว็บ หรือกดแล้วไปหน้าที่มีเนื้อหาจริง</p>
 </div>
-<div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: MKT</span><span class="stt wait">รอ MKT</span></div>
+<div class="ci med">
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: MKT</span><span class="stt wait">รอ MKT</span></div>
 <div class="ci-title">favicon เปลี่ยนเป็นไอคอนใบไม้+สายฟ้า (192×192) แล้ว — ต้องยืนยันว่าเป็นสัญลักษณ์แบรนด์ที่ถูกต้อง</div>
 <p><b>ทำ:</b> MKT ดู favicon บน webtest.cigblusolutions.com ถ้าไม่ใช่สัญลักษณ์แบรนด์ ส่งไฟล์โลโก้ให้ IT</p>
 <p class="files"><b>ไฟล์:</b> <a class="dl" href="files/favicon/favicon.ico" download>⬇ favicon.ico</a> <a class="dl" href="files/favicon/apple-touch-icon.png" download>⬇ apple-touch-icon.png</a> <a class="dl" href="files/favicon/icon-192.png" download>⬇ icon-192.png</a> <a class="dl" href="files/favicon/icon-512.png" download>⬇ icon-512.png</a></p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> MKT ยืนยันว่า favicon ถูกต้อง</p>
+<p class="why">ทำไม: เป็นสิ่งแรกที่เห็นในแท็บ browser และผลค้นหา Google</p>
 </div>
 <div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: MKT → IT</span><span class="stt wait">รอ MKT</span></div>
 <div class="ci-title">ข้อความ &quot;RELIABLE PERFORMANCE WITH MEASURABLE ROI&quot; ฝังอยู่ในรูป (Frame 15979.jpg) — Google และ AI อ่านไม่ได้</div>
 <p><b>ทำ:</b> MKT ส่งรูปเวอร์ชันไม่มีตัวหนังสือ → IT วางข้อความเป็น HTML ทับรูป · แก้ alt ให้ตรงกับรูป (ตอนนี้ alt เป็น &quot;Heat Exchanger Special Coating&quot;)</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> ข้อความนี้ select/copy ได้บนเว็บ</p>
 </div>
 <div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: MKT</span><span class="stt hold">รอตัดสินใจ: MKT</span></div>
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: MKT</span><span class="stt hold">รอตัดสินใจ: MKT</span></div>
 <div class="ci-title">ขนาดตัวอักษรการ์ด EC Fan: Figma 13.3px แต่เว็บใช้ 16px</div>
 <p><b>ทำ:</b> ตัดสินใจว่าจะใช้ขนาดไหน (แนะนำ: คง 16px — อ่านบนมือถือง่ายกว่า แล้วแก้ Figma ให้ตรง)</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> Figma กับเว็บใช้ขนาดเดียวกัน</p>

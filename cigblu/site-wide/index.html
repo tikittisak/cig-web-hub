@@ -20,90 +20,93 @@
 <section class="block"><h2><span class="num">1</span> ต้องทำอะไร <span class="hint">เช็คเว็บจริง 2026-12-08</span></h2>
 <p class="legend"><b>P0</b> ต้องแก้ก่อนเปิดตัว/ก่อนรับ lead · <b>P1</b> แก้ก่อนโปรโมตวงกว้าง · <b>P2</b> ปรับปรุงทีหลังได้ — แต่ละข้อบอก <b>ใครทำ</b> · <b>ทำอะไร</b> · <b>ไฟล์</b> · <b>เสร็จเมื่อไร</b></p>
 <div class="ci high">
-<div class="ci-top"><span class="sev high">P0 · ต้องแก้ก่อนเปิดตัว</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<div class="ci-top"><span class="sev high">P0 · ด่วน — ต้องแก้ก่อน go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
 <div class="ci-title">เว็บทดสอบใหม่ webtest.cigblusolutions.com ตั้ง noindex แล้ว แต่เว็บทดสอบเดิม web.cigblusolutions.com (เวอร์ชันเก่า มีหน้า template, โน้ตภายใน) ยังเปิดให้ Google เก็บ index อยู่</div>
 <p><b>ทำ:</b> ปิด web.cigblusolutions.com: redirect 301 ทุก URL ไป webtest.cigblusolutions.com (ใช้ตาราง redirect ในหน้า &quot;แผนที่ URL&quot;) หรือใส่ header <code>X-Robots-Tag: noindex</code> · ส่วน webtest มี robots.txt <code>Disallow: /</code> ด้วย — ถ้า Google เคยเก็บไว้แล้วจะมองไม่เห็น noindex ให้เหลือแค่ header noindex พอ</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> <code>curl -sI https://web.cigblusolutions.com/</code> ได้ 301 ไป webtest หรือมี <code>X-Robots-Tag: noindex</code></p>
 <p class="why">ทำไม: ถ้าปล่อยไว้ พอย้ายไป www.cigblu.com จะมีเนื้อหาซ้ำ 2 โดเมนแย่งอันดับกันเอง</p>
 </div>
 <div class="ci high">
-<div class="ci-top"><span class="sev high">P0 · ต้องแก้ก่อนเปิดตัว</span><span class="who">ใครทำ: ทุกฝ่าย</span><span class="stt hold">รอตัดสินใจ: ทุกฝ่าย</span></div>
+<div class="ci-top"><span class="sev high">P0 · ด่วน — ต้องแก้ก่อน go-live</span><span class="who">ใครทำ: ทุกฝ่าย</span><span class="stt hold">รอตัดสินใจ: ทุกฝ่าย</span></div>
 <div class="ci-title">ยังไม่มีการอนุมัติเปิดตัวร่วมกัน</div>
 <p><b>ทำ:</b> ปิด P0 ทุกข้อในหน้า &quot;งานที่ต้องทำ&quot; แล้วให้ MKT / IT / Engineering-QA / Sales ลงชื่อ + วันที่อนุมัติ</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> มีชื่อผู้อนุมัติครบ 4 ฝ่ายพร้อมวันที่ ในตารางความพร้อมเปิดตัวบน Dashboard</p>
 <p class="why">ทำไม: ตามรายงานทบทวนเว็บ 26 ต.ค. 2569 — ห้ามถือว่า &quot;รอทดสอบ&quot; เท่ากับผ่าน</p>
 </div>
 <div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<div class="ci-title">http:// ส่งไป https:// แล้ว แต่ใช้ 307 (ชั่วคราว) — Google จะไม่ย้ายคะแนนไป https</div>
+<p><b>ทำ:</b> เปลี่ยน redirect http → https เป็น 301 หรือ 308</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> เปิด http://web.cigblusolutions.com/about แล้วถูกส่งไป https://… (301/308)</p>
+<p class="why">ทำไม: ย้ายโดเมนวันไหน Google ต้องเห็น redirect ถาวร</p>
+</div>
+<div class="ci med">
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
 <div class="ci-title">วันย้ายโดเมน: www.cigblu.com ยังส่งไปเว็บเก่า (WordPress)</div>
 <p><b>ทำ:</b> วัน cutover: ชี้ www.cigblu.com มาเว็บใหม่ · web.cigblusolutions.com/* → redirect ไป www.cigblu.com/* (path เดิม) · ตั้ง redirect URL เว็บเก่าทั้ง ~60 อัน ตามตารางในหน้า &quot;แผนที่ URL&quot;</p>
 <p class="files"><b>ไฟล์:</b> <a class="dl" href="../url-map/index.html#old-site" download>⬇ แผนที่ URL › redirect เว็บเก่า</a></p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> URL เว็บเก่าทุกอันในตาราง redirect ไปหน้าที่ถูกต้อง (ไม่ใช่หน้าแรกทั้งหมด)</p>
 </div>
 <div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: Sales → IT</span><span class="stt hold">รอตัดสินใจ: Sales</span></div>
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: Sales → IT</span><span class="stt hold">รอตัดสินใจ: Sales</span></div>
 <div class="ci-title">อีเมลยังใช้ 2 โดเมน: footer ทุกหน้าใช้ contact@cigblusolutions.com แต่หน้า Contact ยังมี contact@cigblu.com</div>
 <p><b>ทำ:</b> Sales เลือกอีเมลหลัก + ผู้รับสำรอง → IT ตรวจว่า alias/forwarding ส่งถึงจริงทั้ง 2 โดเมน → แก้ข้อความและ mailto ทุกจุดให้เหมือนกัน</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> ส่งอีเมลทดสอบถึงทุกที่อยู่ที่แสดงบนเว็บแล้วมีคนได้รับ (เก็บหลักฐาน)</p>
 </div>
 <div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอทดสอบ</span></div>
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอทดสอบ</span></div>
 <div class="ci-title">ยังไม่ได้ทดสอบความเร็ว / มือถือ / การใช้งานด้วยคีย์บอร์ด / SEO + AI crawler</div>
 <p><b>ทำ:</b> ทำตาม &quot;คู่มือ IT&quot; ทีละข้อ (มีวิธีเปิดเครื่องมือ, จุดที่ต้องดู และเกณฑ์ผ่านทุกข้อ) กับ 6 หน้าที่ระบุ แล้วกรอกผลในตารางท้ายคู่มือ</p>
 <p class="files"><b>ไฟล์:</b> <a class="dl" href="../guide-it/index.html">📄 คู่มือ IT: ทดสอบ + SEO/AI crawler</a></p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> มีตารางผลครบ 6 หน้า: LCP ≤ 2.5s, CLS ≤ 0.1, TBT ≤ 200ms, Accessibility ≥ 90, ไม่ล้นแนวนอนที่ 360px — พร้อม screenshot</p>
 </div>
 <div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: MKT → IT</span><span class="stt hold">รอตัดสินใจ: MKT</span></div>
-<div class="ci-title">โหลดฟอนต์ 7 ตระกูล (Staatliches, Urbanist, Afacad, Outfit, Jaro, Inter + Noto Sans Thai ที่เพิ่มมาสำหรับภาษาไทย) preload 16 ไฟล์ — ทำให้หน้าโหลดช้า</div>
-<p><b>ทำ:</b> MKT/ดีไซน์เลือก 2 ตระกูล (หัวข้อ 1 + เนื้อหา 1) → IT ลบตัวที่เหลือ · ใช้ next/font กับ <code>display: &quot;swap&quot;</code></p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> View Source แล้วเจอไฟล์ .woff2 ไม่เกิน 4 ไฟล์</p>
-</div>
-<div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
 <div class="ci-title">ยังไม่มีแผนสำรองข้อมูล / ย้อนกลับ และผู้ดูแลหลังเปิดตัว</div>
 <p><b>ทำ:</b> เขียนวิธี rollback ถ้า deploy มีปัญหา + ระบุชื่อผู้ดูแลเว็บหลังเปิดตัว</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> มีเอกสาร rollback ที่ทดลองทำแล้ว 1 ครั้ง + ชื่อผู้ดูแล</p>
 </div>
 <div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: MKT → IT</span><span class="stt hold">รอตัดสินใจ: MKT</span></div>
+<div class="ci-title">เว็บใหม่ยังไม่มี analytics (ไม่มี GA4 / Google Ads tag)</div>
+<p><b>ทำ:</b> MKT ตัดสินใจว่าจะติด GA4 ไหม · ถ้าติด: IT ใส่ tag + event &quot;กดขอราคา&quot; และ &quot;ส่งฟอร์มสำเร็จ&quot; (ห้ามส่งข้อมูลส่วนตัวใน event) · ถ้า tag ตั้ง cookie ต้องมี cookie banner และแก้ Privacy Policy ข้อ 6</p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> เห็นข้อมูลใน GA4 Realtime เมื่อเปิดเว็บ และนับ lead ไม่ซ้ำ</p>
+<p class="why">ทำไม: ต้องวัด lead และ traffic ได้ตั้งแต่วันแรกที่เปิด</p>
+</div>
+<div class="ci med">
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
 <div class="ci-title">หน้า family 3 หน้ามี canonical ชี้ URL เก่า: /products/coil-coatings → /products/special-coating, /products/refrigeration/air-cooled-condensers → …/air-cooled-condenser, /products/refrigeration/unit-coolers → …/unit-cooler</div>
 <p><b>ทำ:</b> แก้ canonical และ og:url ของ 3 หน้านี้ให้เป็น URL ใหม่ของหน้านั้นเอง</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> canonical ของทุกหน้าใน sitemap = URL ของหน้านั้น</p>
 <p class="why">ทำไม: canonical ชี้ URL ที่ redirect ออกไป Google จะสับสนว่าหน้าไหนคือหน้าหลัก</p>
 </div>
 <div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<div class="ci-top"><span class="sev med">P1 · ต้องเสร็จก่อน go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
 <div class="ci-title">breadcrumb แสดงคำว่า <code>&amp;nbsp;</code> เป็นตัวอักษรบนหน้า (เช่น Home &amp;nbsp;/&amp;nbsp; Solutions) — เจอ 35 หน้า: หน้ารุ่นสินค้าทุกหน้า, หน้าบริการ 4 หน้า, บทความ, Careers</div>
 <p><b>ทำ:</b> ใน component breadcrumb ใช้ตัวอักษร non-breaking space จริง (<code>\u00A0</code>) หรือ <code>{&#x27;\u00A0/\u00A0&#x27;}</code> แทนการเขียนข้อความ <code>&amp;nbsp;</code> ใน string</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> breadcrumb อ่านเป็น Home / Solutions / … ไม่มีคำว่า &amp;nbsp;</p>
 </div>
 <div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
-<div class="ci-title">http:// ส่งไป https:// แล้ว แต่ใช้ 307 (ชั่วคราว) — Google จะไม่ย้ายคะแนนไป https</div>
-<p><b>ทำ:</b> เปลี่ยน redirect http → https เป็น 301 หรือ 308</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> เปิด http://web.cigblusolutions.com/about แล้วถูกส่งไป https://… (301/308)</p>
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: MKT → IT</span><span class="stt hold">รอตัดสินใจ: MKT</span></div>
+<div class="ci-title">โหลดฟอนต์ 7 ตระกูล (Staatliches, Urbanist, Afacad, Outfit, Jaro, Inter + Noto Sans Thai ที่เพิ่มมาสำหรับภาษาไทย) preload 16 ไฟล์ — ทำให้หน้าโหลดช้า</div>
+<p><b>ทำ:</b> MKT/ดีไซน์เลือก 2 ตระกูล (หัวข้อ 1 + เนื้อหา 1) → IT ลบตัวที่เหลือ · ใช้ next/font กับ <code>display: &quot;swap&quot;</code></p>
+<p class="done-when"><b>เสร็จเมื่อ:</b> View Source แล้วเจอไฟล์ .woff2 ไม่เกิน 4 ไฟล์</p>
+<p class="why">ทำไม: ทำหลัง go-live ได้ ยกเว้นผลทดสอบความเร็วก่อนเปิดตัวไม่ผ่าน</p>
 </div>
 <div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
 <div class="ci-title">หน้า family และหน้ารวมบางหน้ายังใช้ <code>CIG BLUSOLUTIONS LOGO.png</code> (มีเว้นวรรคในชื่อ) เป็นรูปแชร์ — หน้าแรกเปลี่ยนเป็น og-home.jpg แล้ว</div>
 <p><b>ทำ:</b> เปลี่ยนชื่อเป็น <code>cig-blusolutions-logo.png</code> และแก้ทุกจุดที่อ้างถึง</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> ไม่มีชื่อไฟล์ที่มีเว้นวรรคบนเว็บ</p>
 </div>
 <div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: MKT → IT</span><span class="stt hold">รอตัดสินใจ: MKT</span></div>
-<div class="ci-title">เว็บใหม่ยังไม่มี analytics (ไม่มี GA4 / Google Ads tag)</div>
-<p><b>ทำ:</b> MKT ตัดสินใจว่าจะติด GA4 ไหม · ถ้าติด: IT ใส่ tag + event &quot;กดขอราคา&quot; และ &quot;ส่งฟอร์มสำเร็จ&quot; (ห้ามส่งข้อมูลส่วนตัวใน event) · ถ้า tag ตั้ง cookie ต้องมี cookie banner และแก้ Privacy Policy ข้อ 6</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> เห็นข้อมูลใน GA4 Realtime เมื่อเปิดเว็บ และนับ lead ไม่ซ้ำ</p>
-</div>
-<div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
 <div class="ci-title">template หน้าเนื้อหา (Insights / Solutions / Projects) มีจุดเล็กๆ: หัวข้อ &quot;On this page&quot; เป็น h4 ก่อน h2, มีจุด &quot;.&quot; เกินหลัง &quot;Message us on Line OA&quot;, ป้ายหมวดเป็นตัวพิมพ์เล็ก (news, case-study)</div>
 <p><b>ทำ:</b> เปลี่ยน &quot;On this page&quot; เป็นข้อความธรรมดา (ไม่ใช่ heading) · ลบจุดเกิน · แสดงป้ายหมวดเป็น News / Case Study / Article</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> หน้าเนื้อหาไม่มี 3 จุดนี้</p>
 </div>
 <div class="ci low">
-<div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: IT → Ti</span><span class="stt hold">รอตัดสินใจ: Ti</span></div>
+<div class="ci-top"><span class="sev low">P2 · หลัง go-live</span><span class="who">ใครทำ: IT → Ti</span><span class="stt hold">รอตัดสินใจ: Ti</span></div>
 <div class="ci-title">เว็บมีภาษาไทยแล้ว แต่ใช้ URL เดียวกับภาษาอังกฤษ (สลับด้วย cookie) — Google เห็นแค่ภาษาอังกฤษ และไม่มี hreflang</div>
 <p><b>ทำ:</b> ถ้าต้องการให้หน้าไทยติด Google: ใช้ URL แยก (เช่น /th/…) พร้อม <code>&lt;link rel=&quot;alternate&quot; hreflang=&quot;th&quot;&gt;</code> และ <code>hreflang=&quot;en&quot;</code> ทุกหน้า และใส่หน้าไทยใน sitemap · ถ้าไม่ต้องการ ให้คงไว้แบบนี้</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> Ti เลือกแนวทาง · ถ้าแยก URL: เปิด /th/… ได้ และ hreflang ครบทุกหน้า</p>

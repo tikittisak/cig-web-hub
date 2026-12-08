@@ -17,7 +17,21 @@ BY_ID = {p['id']: p for p in PAGES}
 CHECKED = DATA['checked']
 LIVE = DATA['live_host']
 
-PRI = {'P0': ('P0', 'ต้องแก้ก่อนเปิดตัว', 'high'), 'P1': ('P1', 'แก้ก่อนโปรโมต', 'med'), 'P2': ('P2', 'ปรับปรุงทีหลังได้', 'low')}
+PRI = {'P0': ('P0', 'ด่วน — ต้องแก้ก่อน go-live', 'high'), 'P1': ('P1', 'ต้องเสร็จก่อน go-live', 'med'), 'P2': ('P2', 'หลัง go-live', 'low')}
+GOLIVE = ('P0', 'P1')
+TEAMS = [('IT', 'IT', 'owner-it'), ('MKT', 'MKT', 'owner-cpk'), ('other', 'อื่นๆ — Ti · Sales · Eng/QA · ทุกฝ่าย', 'owner-itcpk')]
+
+
+def team_of(i):
+    """Which go-live column holds this item: whoever must act next."""
+    st = i['st']
+    if st.startswith('decide:'):
+        return 'MKT' if st == 'decide:MKT' else 'other'
+    if st == 'mkt':
+        return 'MKT'
+    if st in ('it', 'wip-it', 'test'):
+        return 'IT'
+    return 'other'
 ST = {'wip-it': 'IT กำลังทำ', 'it': 'รอ IT', 'mkt': 'รอ MKT', 'sales': 'รอ Sales', 'eng': 'รอ Eng/QA', 'test': 'รอทดสอบ', 'done': 'เสร็จบนเว็บจริง'}
 
 
@@ -237,14 +251,29 @@ def dashboard():
          '</div>']
     r = DATA.get('round')
     if r:
-        o.append('<div class="round"><h2>🎯 %s</h2><p class="goal"><b>เป้าหมาย:</b> %s</p><ol>' % (esc(r['name']), esc(r['goal'])))
-        for num, t, href, sub, why in r['focus']:
-            o.append('<li><a href="%s"><b>%s</b></a><br><span class="muted">%s</span><br><span class="why">⚠ ทำไมต้องแก้: %s</span></li>' % (esc(href), esc(t), esc(sub), esc(why)))
-        o.append('</ol><p><b>เสร็จรอบนี้เมื่อ:</b> %s</p><p class="muted small">%s</p></div>' % (esc(r['done_when']), esc(r['later'])))
+        gl = [(p, i) for p, i in all_open if i['p'] in GOLIVE]
+        o.append('<div class="round golive"><h2>🎯 %s</h2><p class="goal"><b>เป้าหมาย:</b> %s</p>' % (esc(r['name']), esc(r['goal'])))
+        o.append('<p class="gl-meta"><span class="gl-big">%d</span> งานเหลือก่อน go-live · วัน go-live: <b>%s</b></p>'
+                 % (len(gl), esc(r.get('date') or 'รอ Ti กำหนด')))
+        o.append('<ol class="gl-steps">%s</ol>' % ''.join('<li>%s</li>' % esc(x) for x in r['steps']))
+        o.append('<div class="gl-cols">')
+        for key, label, cls in TEAMS:
+            mine = [(p, i) for p, i in gl if team_of(i) == key]
+            mine.sort(key=lambda x: (bool(x[1].get('final')), x[1]['p']))
+            o.append('<section class="gl-col"><h3><span class="badge %s">%s</span> <span class="gl-n">%d งาน</span></h3><ul>' % (cls, esc(label), len(mine)))
+            for p, i in mine:
+                sl, scls = st_label(i['st'])
+                o.append('<li class="%s"><a href="%s"><span class="pri %s">%s</span> %s%s</a><span class="gl-sub">%s · <span class="st %s">%s</span></span></li>'
+                         % ('final' if i.get('final') else '', rel(None, p['id']), PRI[i['p']][2], i['p'], '🏁 ' if i.get('final') else '',
+                            esc(i.get('short') or i['t']), esc(p['title']), scls, esc(sl)))
+            if not mine:
+                o.append('<li class="muted">ไม่มีงานค้าง ✓</li>')
+            o.append('</ul><p><a class="small" href="todo/index.html#%s">ดูรายละเอียดทุกงาน →</a></p></section>' % key)
+        o.append('</div><p><b>เสร็จรอบนี้เมื่อ:</b> %s</p><p class="muted small">🏁 = ทำวันสุดท้าย หลังงานอื่นเสร็จ · %s</p></div>' % (esc(r['done_when']), esc(r['later'])))
     o.append('<div class="launch"><h2>พร้อมเปิดตัวหรือยัง? <span class="pill st-confirm">ยังไม่พร้อม</span></h2>'
              '<p>ยังมี <b>P0 ค้าง %d ข้อ</b> — ต้องปิดทุกข้อ แล้วให้ 4 ฝ่ายอนุมัติร่วมกัน</p>' % n0 if n0 else
              '<div class="launch"><h2>พร้อมเปิดตัวหรือยัง? <span class="pill st-wip">รออนุมัติ</span></h2><p>P0 ปิดครบแล้ว — รอ 4 ฝ่ายอนุมัติ</p>')
-    o.append('<p><a class="dl" href="todo/index.html">📋 งานที่ต้องทำทั้งหมด (แยกตามคนทำ)</a> <a class="dl" href="url-map/index.html">🔗 แผนที่ URL + redirect</a> <a class="dl" href="site-wide/index.html">🌐 งานทั้งเว็บ</a> <a class="dl" href="navigation/index.html">🧭 เมนูเว็บ (mapping + design)</a> <a class="dl" href="guide-it/index.html">🛠 คู่มือ IT: ทดสอบ + SEO/AI crawler</a></p>')
+    o.append('<p><a class="dl" href="todo/index.html">📋 งานที่ต้องทำทั้งหมด (แยกตามฝ่าย)</a> <a class="dl" href="url-map/index.html">🔗 แผนที่ URL + redirect</a> <a class="dl" href="site-wide/index.html">🌐 งานทั้งเว็บ</a> <a class="dl" href="navigation/index.html">🧭 เมนูเว็บ (mapping + design)</a> <a class="dl" href="guide-it/index.html">🛠 คู่มือ IT: ทดสอบ + SEO/AI crawler</a></p>')
     o.append('<table class="kv signoff"><tr><td>MKT</td><td>ยังไม่อนุมัติ</td></tr><tr><td>IT</td><td>ยังไม่อนุมัติ</td></tr>'
              '<tr><td>Engineering / QA</td><td>ยังไม่อนุมัติ</td></tr><tr><td>Sales</td><td>ยังไม่อนุมัติ</td></tr></table></div>')
     o.append('<div class="stats">'
@@ -289,23 +318,30 @@ def todo():
     rows = [(p, i) for p in PAGES for i in items_of(p) if i['st'] != 'done']
     o = [head('งานที่ต้องทำ', 'todo'), topbar('todo', []), '<main class="wrap">', '<div class="hero">',
          '<h1>งานที่ต้องทำทั้งหมด</h1>',
-         '<p class="hero-note">ทุกข้อที่ยังไม่เสร็จจากทุกหน้า เรียง P0 → P1 → P2 · กดปุ่มด้านล่างเพื่อดูเฉพาะงานของฝ่ายตัวเอง</p></div>',
+         '<p class="hero-note">แยกเป็น <b>งานก่อน go-live</b> (P0 + P1) และ <b>หลัง go-live</b> (P2) · กดปุ่มด้านล่างเพื่อดูเฉพาะงานของฝ่ายตัวเอง</p></div>',
          '<div class="filters" id="f"><button data-w="" class="on">ทั้งหมด (%d)</button>' % len(rows)]
-    for w in WHO_TAGS:
-        n = sum(1 for _, i in rows if w in i['who'] or (w == 'Ti' and 'decide:Ti' in i['st']) or (w != 'Ti' and i['who'] == 'ทุกฝ่าย'))
-        o.append('<button data-w="%s">%s (%d)</button>' % (w, w, n))
+    for key, label, _ in TEAMS:
+        n = sum(1 for _, i in rows if team_of(i) == key)
+        o.append('<button data-w="%s">%s (%d)</button>' % (key, esc(label.split(' — ')[0]), n))
     o.append('</div>')
-    for pri in ('P0', 'P1', 'P2'):
-        sel = [(p, i) for p, i in rows if i['p'] == pri]
-        o.append('<section class="block"><h2><span class="num">%s</span> %s <span class="hint">%d ข้อ</span></h2>' % (pri, PRI[pri][1], len(sel)))
-        for p, i in sel:
-            tags = ' '.join(w for w in WHO_TAGS if w in i['who'] or (w == 'Ti' and 'decide:Ti' in i['st']) or i['who'] == 'ทุกฝ่าย')
-            o.append('<div class="todo-row" data-who="%s">%s</div>' % (esc(tags), card(i, 'todo', show_page=p['id'])))
-        o.append('</section>')
+    groups = [('go-live', '🎯 ก่อน go-live', [x for x in rows if x[1]['p'] in GOLIVE]),
+              ('after', 'หลัง go-live', [x for x in rows if x[1]['p'] not in GOLIVE])]
+    for gid, gname, sel in groups:
+        o.append('<h2 class="grp">%s <span class="hint">%d ข้อ</span></h2>' % (gname, len(sel)))
+        for key, label, cls in TEAMS:
+            mine = [(p, i) for p, i in sel if team_of(i) == key]
+            if not mine:
+                continue
+            mine.sort(key=lambda x: (bool(x[1].get('final')), x[1]['p']))
+            o.append('<section class="block todo-team" data-who="%s"><h2><span class="badge %s">%s</span> <span class="hint">%d ข้อ</span></h2>' % (key, cls, esc(label), len(mine)))
+            for p, i in mine:
+                o.append('<div class="todo-row">%s</div>' % card(i, 'todo', show_page=p['id']))
+            o.append('</section>')
     o.append('''<script>
-document.getElementById('f').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-document.querySelectorAll('#f button').forEach(function(x){x.classList.toggle('on',x===b)});var w=b.dataset.w;
-document.querySelectorAll('.todo-row').forEach(function(r){r.style.display=!w||r.dataset.who.split(' ').indexOf(w)>=0?'':'none'})});
+function pick(w){document.querySelectorAll('#f button').forEach(function(x){x.classList.toggle('on',x.dataset.w===w)});
+document.querySelectorAll('.todo-team').forEach(function(r){r.style.display=!w||r.dataset.who===w?'':'none'})}
+document.getElementById('f').addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(b.dataset.w)});
+if(location.hash)pick(location.hash.slice(1));
 </script>''')
     o.append('<footer class="scaffold-foot">เช็คเว็บจริง %s</footer>\n</main>\n</body></html>\n' % CHECKED)
     return '\n'.join(o)

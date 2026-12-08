@@ -21,7 +21,8 @@
      "do": "ปิด web.cigblusolutions.com: redirect 301 ทุก URL ไป webtest.cigblusolutions.com (ใช้ตาราง redirect ในหน้า \"แผนที่ URL\") หรือใส่ header `X-Robots-Tag: noindex` · ส่วน webtest มี robots.txt `Disallow: /` ด้วย — ถ้า Google เคยเก็บไว้แล้วจะมองไม่เห็น noindex ให้เหลือแค่ header noindex พอ",
      "done": "`curl -sI https://web.cigblusolutions.com/` ได้ 301 ไป webtest หรือมี `X-Robots-Tag: noindex`",
      "st": "it",
-     "why": "ถ้าปล่อยไว้ พอย้ายไป www.cigblu.com จะมีเนื้อหาซ้ำ 2 โดเมนแย่งอันดับกันเอง"
+     "why": "ถ้าปล่อยไว้ พอย้ายไป www.cigblu.com จะมีเนื้อหาซ้ำ 2 โดเมนแย่งอันดับกันเอง",
+     "short": "ปิดเว็บทดสอบเดิม web.cigblusolutions.com (redirect ไป webtest หรือ noindex)"
     },
     {
      "p": "P0",
@@ -30,15 +31,19 @@
      "do": "ปิด P0 ทุกข้อในหน้า \"งานที่ต้องทำ\" แล้วให้ MKT / IT / Engineering-QA / Sales ลงชื่อ + วันที่อนุมัติ",
      "done": "มีชื่อผู้อนุมัติครบ 4 ฝ่ายพร้อมวันที่ ในตารางความพร้อมเปิดตัวบน Dashboard",
      "st": "decide:ทุกฝ่าย",
-     "why": "ตามรายงานทบทวนเว็บ 26 ต.ค. 2569 — ห้ามถือว่า \"รอทดสอบ\" เท่ากับผ่าน"
+     "why": "ตามรายงานทบทวนเว็บ 26 ต.ค. 2569 — ห้ามถือว่า \"รอทดสอบ\" เท่ากับผ่าน",
+     "short": "4 ฝ่ายลงชื่ออนุมัติ go-live",
+     "final": true
     },
     {
-     "p": "P2",
+     "p": "P1",
      "who": "IT",
      "t": "http:// ส่งไป https:// แล้ว แต่ใช้ 307 (ชั่วคราว) — Google จะไม่ย้ายคะแนนไป https",
      "do": "เปลี่ยน redirect http → https เป็น 301 หรือ 308",
      "done": "เปิด http://web.cigblusolutions.com/about แล้วถูกส่งไป https://… (301/308)",
-     "st": "it"
+     "st": "it",
+     "why": "ย้ายโดเมนวันไหน Google ต้องเห็น redirect ถาวร",
+     "short": "http → https ใช้ 301/308 แทน 307"
     },
     {
      "p": "P1",
@@ -53,7 +58,9 @@
        "href": "{root}url-map/index.html#old-site",
        "kind": "hub"
       }
-     ]
+     ],
+     "short": "ย้ายโดเมน: www.cigblu.com ชี้เว็บใหม่ + redirect จากเว็บเก่าและ webtest",
+     "final": true
     },
     {
      "p": "P1",
@@ -61,7 +68,8 @@
      "t": "อีเมลยังใช้ 2 โดเมน: footer ทุกหน้าใช้ contact@cigblusolutions.com แต่หน้า Contact ยังมี contact@cigblu.com",
      "do": "Sales เลือกอีเมลหลัก + ผู้รับสำรอง → IT ตรวจว่า alias/forwarding ส่งถึงจริงทั้ง 2 โดเมน → แก้ข้อความและ mailto ทุกจุดให้เหมือนกัน",
      "done": "ส่งอีเมลทดสอบถึงทุกที่อยู่ที่แสดงบนเว็บแล้วมีคนได้รับ (เก็บหลักฐาน)",
-     "st": "decide:Sales"
+     "st": "decide:Sales",
+     "short": "เลือกอีเมลติดต่อหลัก 1 อัน (cigblusolutions.com หรือ cigblu.com)"
     },
     {
      "p": "P1",
@@ -76,15 +84,17 @@
        "href": "{root}guide-it/index.html",
        "kind": "hub"
       }
-     ]
+     ],
+     "short": "ทดสอบความเร็ว / มือถือ / คีย์บอร์ด / SEO ตามคู่มือ IT"
     },
     {
-     "p": "P1",
+     "p": "P2",
      "who": "MKT → IT",
      "t": "โหลดฟอนต์ 7 ตระกูล (Staatliches, Urbanist, Afacad, Outfit, Jaro, Inter + Noto Sans Thai ที่เพิ่มมาสำหรับภาษาไทย) preload 16 ไฟล์ — ทำให้หน้าโหลดช้า",
      "do": "MKT/ดีไซน์เลือก 2 ตระกูล (หัวข้อ 1 + เนื้อหา 1) → IT ลบตัวที่เหลือ · ใช้ next/font กับ `display: \"swap\"`",
      "done": "View Source แล้วเจอไฟล์ .woff2 ไม่เกิน 4 ไฟล์",
-     "st": "decide:MKT"
+     "st": "decide:MKT",
+     "why": "ทำหลัง go-live ได้ ยกเว้นผลทดสอบความเร็วก่อนเปิดตัวไม่ผ่าน"
     },
     {
      "p": "P1",
@@ -92,7 +102,8 @@
      "t": "ยังไม่มีแผนสำรองข้อมูล / ย้อนกลับ และผู้ดูแลหลังเปิดตัว",
      "do": "เขียนวิธี rollback ถ้า deploy มีปัญหา + ระบุชื่อผู้ดูแลเว็บหลังเปิดตัว",
      "done": "มีเอกสาร rollback ที่ทดลองทำแล้ว 1 ครั้ง + ชื่อผู้ดูแล",
-     "st": "it"
+     "st": "it",
+     "short": "แผนสำรองข้อมูล + ย้อนกลับ + ผู้ดูแลหลังเปิดตัว"
     },
     {
      "p": "P2",
@@ -103,12 +114,14 @@
      "st": "it"
     },
     {
-     "p": "P2",
+     "p": "P1",
      "who": "MKT → IT",
      "t": "เว็บใหม่ยังไม่มี analytics (ไม่มี GA4 / Google Ads tag)",
      "do": "MKT ตัดสินใจว่าจะติด GA4 ไหม · ถ้าติด: IT ใส่ tag + event \"กดขอราคา\" และ \"ส่งฟอร์มสำเร็จ\" (ห้ามส่งข้อมูลส่วนตัวใน event) · ถ้า tag ตั้ง cookie ต้องมี cookie banner และแก้ Privacy Policy ข้อ 6",
      "done": "เห็นข้อมูลใน GA4 Realtime เมื่อเปิดเว็บ และนับ lead ไม่ซ้ำ",
-     "st": "decide:MKT"
+     "st": "decide:MKT",
+     "why": "ต้องวัด lead และ traffic ได้ตั้งแต่วันแรกที่เปิด",
+     "short": "ตั้ง GA4 (MKT ส่ง Measurement ID → IT ติดตั้ง)"
     },
     {
      "p": "P2",
@@ -125,7 +138,8 @@
      "do": "แก้ canonical และ og:url ของ 3 หน้านี้ให้เป็น URL ใหม่ของหน้านั้นเอง",
      "done": "canonical ของทุกหน้าใน sitemap = URL ของหน้านั้น",
      "st": "it",
-     "why": "canonical ชี้ URL ที่ redirect ออกไป Google จะสับสนว่าหน้าไหนคือหน้าหลัก"
+     "why": "canonical ชี้ URL ที่ redirect ออกไป Google จะสับสนว่าหน้าไหนคือหน้าหลัก",
+     "short": "แก้ canonical 3 หน้าที่ยังชี้ URL เก่า"
     },
     {
      "p": "P1",
@@ -133,7 +147,8 @@
      "t": "breadcrumb แสดงคำว่า `&nbsp;` เป็นตัวอักษรบนหน้า (เช่น Home &nbsp;/&nbsp; Solutions) — เจอ 35 หน้า: หน้ารุ่นสินค้าทุกหน้า, หน้าบริการ 4 หน้า, บทความ, Careers",
      "do": "ใน component breadcrumb ใช้ตัวอักษร non-breaking space จริง (`\\u00A0`) หรือ `{'\\u00A0/\\u00A0'}` แทนการเขียนข้อความ `&nbsp;` ใน string",
      "done": "breadcrumb อ่านเป็น Home / Solutions / … ไม่มีคำว่า &nbsp;",
-     "st": "it"
+     "st": "it",
+     "short": "แก้ breadcrumb ที่แสดง &nbsp; (35 หน้า)"
     },
     {
      "p": "P2",
@@ -177,7 +192,8 @@
      "t": "เมนูย่อยระหว่าง family (quick-nav) ยังไม่มี Marine ในบางหน้า (เช่น /products/refrigeration) — หน้า Coil มีแล้ว",
      "do": "เพิ่มลิงก์ Marine ในเมนูย่อยของ Refrigeration, Coil coatings, Air handling units",
      "done": "ทุกหน้า family มีลิงก์ครบ 5 family",
-     "st": "it"
+     "st": "it",
+     "short": "เพิ่ม Marine ในเมนูย่อย quick-nav ทุกหน้า family"
     },
     {
      "p": "P2",
@@ -213,12 +229,13 @@
      "p": "P1",
      "who": "Ti",
      "t": "เมนู \"Engineering\" กดแล้วไม่ไปไหน (หน้ายังไม่มี — รอเนื้อหาจาก MKT)",
-     "do": "ตัดสินใจ: ซ่อนเมนูนี้ไว้ก่อนจนกว่าหน้าจะพร้อม หรือคงไว้ (แนะนำ: ซ่อนไว้ก่อน)",
-     "done": "เมนูทุกอันกดแล้วไปหน้าที่มีอยู่จริง",
-     "st": "decide:Ti"
+     "do": "Ti เลือก: (ก) ซ่อนเมนู Engineering จนกว่า MKT จะมีเนื้อหา (แนะนำ — เปิดตัวได้ทันที) หรือ (ข) รอเนื้อหาก่อนเปิดตัว · ถ้าเลือก (ก) IT เอาเมนูออก",
+     "done": "เมนู Engineering ไม่อยู่บนเว็บ หรือกดแล้วไปหน้าที่มีเนื้อหาจริง",
+     "st": "decide:Ti",
+     "short": "ตัดสินใจเมนู Engineering (แนะนำ: ซ่อนไว้ก่อน)"
     },
     {
-     "p": "P2",
+     "p": "P1",
      "who": "MKT",
      "t": "favicon เปลี่ยนเป็นไอคอนใบไม้+สายฟ้า (192×192) แล้ว — ต้องยืนยันว่าเป็นสัญลักษณ์แบรนด์ที่ถูกต้อง",
      "do": "MKT ดู favicon บน webtest.cigblusolutions.com ถ้าไม่ใช่สัญลักษณ์แบรนด์ ส่งไฟล์โลโก้ให้ IT",
@@ -245,7 +262,9 @@
        "href": "files/favicon/icon-512.png",
        "kind": "hub"
       }
-     ]
+     ],
+     "why": "เป็นสิ่งแรกที่เห็นในแท็บ browser และผลค้นหา Google",
+     "short": "ยืนยัน favicon ใบไม้+สายฟ้าว่าเป็นสัญลักษณ์แบรนด์"
     },
     {
      "p": "P2",
@@ -326,7 +345,8 @@
      "t": "รูปตาราง OEM logo ไม่ขึ้น (next/image ตอบ 400)",
      "do": "เปลี่ยนชื่อไฟล์ให้ไม่มีวงเล็บ/จุลภาค/… เช่น `oem-logo-grid.webp` แล้วแก้ path ในโค้ด",
      "done": "รูป OEM logo grid แสดงบนเว็บ",
-     "st": "it"
+     "st": "it",
+     "short": "แก้รูปตาราง OEM logo ที่ไม่ขึ้น (next/image 400)"
     }
    ],
    "fixed": [
@@ -490,7 +510,7 @@
    "desc": "สินค้าที่ตกสำรวจไปตอน sync 27 model pages จาก cib-website (ไม่มีอยู่ใน library.json) — Ti ส่ง spec sheet จริงมาให้ (tube-in-tube-tit-spec.pdf, C.I. Group Public Company Limited) เขียนหน้านี้จากไฟล์นั้นโดยตรง ไม่มีตัวเลข/claim ใดที่ไม่ได้มาจากเอกสาร",
    "items": [
     {
-     "p": "P1",
+     "p": "P2",
      "who": "Ti + Eng/QA",
      "t": "เนื้อหา draft ยังไม่ได้ sign-off (ทุกตัวเลขถอดจาก spec sheet PDF เท่านั้น)",
      "do": "Ti / Engineering ตรวจว่าครบและตรงกับที่ต้องการสื่อสาร แล้วแจ้ง IT สร้างหน้าจริง",
@@ -514,7 +534,7 @@
      "st": "eng"
     },
     {
-     "p": "P1",
+     "p": "P2",
      "who": "IT",
      "t": "ยังไม่มีหน้าบนเว็บ",
      "do": "หลังเนื้อหาได้ sign-off: สร้างหน้าที่ /products/coil-heat-exchanger/tube-in-tube-condenser และลิงก์จากหน้า family Coil",
@@ -651,7 +671,8 @@
      "t": "ชื่อ \"Cooling Generation\" เป็นศัพท์ภายใน — ใช้เป็น URL ไม่ได้",
      "do": "MKT ตั้งชื่อหน้า (เนื้อหาคือแพลตฟอร์มทำความเย็น commercial/industrial และสารทำความเย็น GWP ต่ำ) — ข้อเสนอ: \"Refrigeration Systems\" → URL /products/refrigeration/refrigeration-systems",
      "done": "มีชื่อหน้า + URL ที่ตกลงแล้ว",
-     "st": "decide:MKT"
+     "st": "decide:MKT",
+     "short": "ตั้งชื่อใหม่แทน \"Cooling Generation\" (ใช้เป็น URL ถาวร)"
     },
     {
      "p": "P2",
@@ -1365,7 +1386,7 @@
    "desc": "อยู่ในเมนูหลักแต่ยังไม่มีหน้า — รอเนื้อหาจาก MKT",
    "items": [
     {
-     "p": "P1",
+     "p": "P2",
      "who": "MKT",
      "t": "ยังไม่มีเนื้อหา",
      "do": "MKT ส่งเนื้อหาให้ IT สร้างหน้าที่ /engineering",
@@ -1528,7 +1549,8 @@
      "do": "IT ทดสอบส่งฟอร์มจาก webtest ทุกแผนก (Sales, Engineering, HR, Investor Relations, General) แล้วให้ผู้รับแต่ละแผนกยืนยันว่าได้รับ · เก็บ screenshot อีเมลที่ได้",
      "done": "มีหลักฐานจากหน้าจอผู้ส่ง + กล่องรับ/CRM ของทุก Department พร้อมวันเวลาและชื่อ Sales ที่ยืนยัน",
      "st": "test",
-     "why": "IT แจ้งว่ากำลังทำ (2026-10-27) · ห้ามเปิดรับ lead หรือทำแคมเปญจนกว่าข้อนี้จะผ่าน"
+     "why": "IT แจ้งว่ากำลังทำ (2026-10-27) · ห้ามเปิดรับ lead หรือทำแคมเปญจนกว่าข้อนี้จะผ่าน",
+     "short": "ทดสอบส่งฟอร์ม Contact ทุกแผนก + ผู้รับยืนยันว่าได้รับ"
     },
     {
      "p": "P2",
@@ -1566,7 +1588,8 @@
      "t": "หน้า Careers อยู่ใน sitemap แล้ว แต่ยังไม่อยู่ในเมนู — ยังไม่มีประกาศงานจริง",
      "do": "ตัดสินใจกับ HR: เปิดหน้า Careers ตอนเปิดตัวไหม (ถ้าเปิด ต้องมีประกาศจริงอย่างน้อย 1 ตำแหน่ง + ใส่เมนู + sitemap)",
      "done": "มีคำตอบ เปิด/ไม่เปิด",
-     "st": "decide:Ti"
+     "st": "decide:Ti",
+     "short": "ตัดสินใจ Careers: ใส่ในเมนู หรือรอมีประกาศงานจริง"
     },
     {
      "p": "P2",
@@ -1627,7 +1650,8 @@
        "href": "https://github.com/tikittisak/cib-website/blob/master/site/pages/legal/privacy-policy-draft.md",
        "kind": "private"
       }
-     ]
+     ],
+     "short": "ตรวจร่าง Privacy Policy ให้เสร็จ (เติม [TBC] + DPO ตรวจ)"
     },
     {
      "p": "P0",
@@ -1635,7 +1659,8 @@
      "t": "footer มีคำว่า Privacy Policy แต่เป็นข้อความธรรมดา ไม่ใช่ลิงก์ และหน้า /privacy-policy ตอบ 404",
      "do": "หลังร่างได้อนุมัติ: สร้างหน้า /privacy-policy · ทำ footer เป็นลิงก์จริง (กด Tab ถึงได้) · ลิงก์จากช่องยินยอมในฟอร์ม Contact",
      "done": "กดลิงก์ใน footer แล้วเปิดหน้า Privacy Policy ได้",
-     "st": "it"
+     "st": "it",
+     "short": "ขึ้นหน้า /privacy-policy + ลิงก์จาก footer"
     }
    ],
    "fixed": [],
@@ -1669,7 +1694,8 @@
        "href": "https://github.com/tikittisak/cib-website/blob/master/site/pages/legal/terms-of-use-draft.md",
        "kind": "private"
       }
-     ]
+     ],
+     "short": "ตรวจร่าง Terms of Use ให้เสร็จ"
     },
     {
      "p": "P1",
@@ -1677,46 +1703,24 @@
      "t": "footer สะกด \"Terms of Use\" ถูกแล้ว แต่ยังเป็นข้อความธรรมดา ไม่ใช่ลิงก์ และหน้า /terms-of-use ตอบ 404",
      "do": "แก้เป็น \"Terms of Use\" · ทำเป็นลิงก์ไป /terms-of-use · สร้างหน้าหลังร่างได้อนุมัติ",
      "done": "กดลิงก์ใน footer แล้วเปิดหน้า Terms of Use ได้",
-     "st": "it"
+     "st": "it",
+     "short": "ขึ้นหน้า /terms-of-use + ลิงก์จาก footer"
     }
    ],
    "fixed": []
   }
  ],
  "round": {
-  "name": "รอบนี้ (27 ต.ค. – ก่อนย้ายไป www.cigblu.com)",
-  "goal": "ทำให้เว็บพร้อมรับลูกค้าจริง: ไม่มีของตัวอย่าง/โน้ตภายในให้คนเห็น · ฟอร์มส่งถึงคนรับจริง · URL และเมนูเป็นชุดสุดท้าย · Google ไม่เก็บเว็บทดสอบ",
-  "done_when": "ช่อง P0 บน Dashboard เหลือ 0 และ URL + เมนูเปลี่ยนเสร็จ",
-  "focus": [
-   [
-    "1",
-    "ซ่อนหน้าตัวอย่าง 4 หน้า + ลบโน้ตภายในหน้า Contact",
-    "projects/index.html",
-    "✓ เสร็จบน webtest 2026-12-08 — หน้า template ซ่อนแล้ว (404), Careers ไม่มีประกาศตัวอย่าง, โน้ต \"IT note…\" ในหน้า Contact หายแล้ว",
-    "ลูกค้าจะเห็นผลงานปลอมและข้อความสั่งงานภายใน — เสียความน่าเชื่อถือทันที และ Google เก็บหน้าตัวอย่างเข้า index อยู่แล้วตอนนี้"
-   ],
-   [
-    "2",
-    "ตั้ง noindex ให้เว็บทดสอบ",
-    "site-wide/index.html",
-    "webtest ✓ ตอบ X-Robots-Tag: noindex แล้ว · ค้าง: เว็บทดสอบเดิม web.cigblusolutions.com ยังเปิด index — redirect ไป webtest หรือใส่ noindex",
-    "ถ้าไม่ปิด พอย้ายไป www.cigblu.com จะมีเนื้อหาซ้ำ 2 โดเมน Google แย่งอันดับกันเอง และคนค้นเจอเว็บทดสอบแทนเว็บจริง"
-   ],
-   [
-    "3",
-    "ฟอร์ม Contact ส่งถึงคนรับจริง",
-    "contact/index.html",
-    "โค้ดฟอร์มแก้แล้ว (type=\"submit\") — รอ IT ทดสอบส่งทุกแผนกและให้ผู้รับยืนยัน",
-    "ตอนนี้กด Submit แล้วไม่มีอะไรถูกส่ง — lead ที่ได้จากเว็บหายหมด ห้ามเปิดตัวหรือทำแคมเปญจนกว่าข้อนี้ผ่าน"
-   ],
-   [
-    "4",
-    "เปลี่ยน URL + เมนู + redirect (ทำชุดเดียวกัน)",
-    "url-map/index.html",
-    "✓ เสร็จบน webtest 2026-12-08 — URL ใหม่ + redirect 308 + เมนูใหม่ ครบ · ค้างเล็กน้อย: canonical 3 หน้ายังชี้ URL เก่า",
-    "เปลี่ยนตอนนี้ไม่มีต้นทุน เพราะยังไม่มีใครลิงก์มา — ถ้าเปลี่ยนหลังเปิดตัวจะเสียอันดับ Google · แก้หน้าซ้ำ 6 คู่ และทำให้ AI crawler เห็นลิงก์สินค้าในเมนู"
-   ]
+  "name": "รอบนี้: Go-live www.cigblu.com",
+  "goal": "เปิดเว็บใหม่ที่ www.cigblu.com ให้ได้ในรอบนี้ — ทุกฝ่ายปิดงานในคอลัมน์ของตัวเอง แล้วอนุมัติร่วมกันและย้ายโดเมน",
+  "date": null,
+  "done_when": "งาน go-live (P0 + P1) เหลือ 0 · 4 ฝ่ายลงชื่อ · www.cigblu.com เปิดเว็บใหม่ และ URL เก่าทุกอัน redirect ถูก",
+  "steps": [
+   "ทุกฝ่ายปิดงานในคอลัมน์ของตัวเอง (ทำพร้อมกันได้)",
+   "IT ทดสอบรอบสุดท้ายบน webtest ตามคู่มือ IT",
+   "4 ฝ่ายลงชื่ออนุมัติ",
+   "IT ย้ายโดเมน + เช็ค redirect และฟอร์มบนเว็บจริงทันที"
   ],
-  "later": "ยังไม่ต้องทำ: หน้า Privacy / Terms (รอร่างอนุมัติ) · ทดสอบความเร็วและมือถือตามคู่มือ IT · งาน P2"
+  "later": "หลัง go-live (P2): รูปแชร์ (og:image) รายหน้า, หน้า Tube-in-Tube Condenser, หน้า Engineering, ฟอนต์, ภาษาไทยแยก URL และงานปรับปรุงเล็กๆ"
  }
 }
