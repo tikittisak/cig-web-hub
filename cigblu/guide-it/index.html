@@ -14,7 +14,7 @@
 <!-- title: คู่มือ IT — ทดสอบมือถือ, ความเร็ว, accessibility, SEO + AI crawler -->
 <!-- note: ทำตามลำดับทีละข้อ ไม่ต้องเป็นผู้เชี่ยวชาญ SEO · ทุกข้อบอกว่าใช้เครื่องมืออะไร ดูตรงไหน และผ่านเมื่อไร -->
 <section class="block"><h2><span class="num">0</span> ทำกับหน้าไหน + บันทึกผลอย่างไร</h2>
-<p><b>หน้าที่ต้องทดสอบ (6 หน้า):</b> <code>/</code> · <code>/products</code> · <code>/products/refrigeration</code> · หน้ารุ่นสินค้า 1 หน้า (เช่น <code>/productsCatalog/condensing-unit</code>) · <code>/contact</code> · บทความ 1 หน้า (<code>/insights/coil-coatings-corrosion-protection</code>)</p>
+<p><b>หน้าที่ต้องทดสอบ (6 หน้า):</b> <code>/</code> · <code>/products</code> · <code>/products/refrigeration</code> · หน้ารุ่นสินค้า 1 หน้า (เช่น <code>/products/refrigeration/condensing-unit-semi-hermetic</code>) · <code>/contact</code> · บทความ 1 หน้า (<code>/insights/coil-coatings-corrosion-protection</code>)</p>
 <p><b>บันทึกผล</b> ทุกครั้งเป็นตารางนี้ แล้วส่งให้ Ti (ถ้าไม่มีหลักฐาน ถือว่ายังไม่ผ่าน):</p>
 <table class="mini"><tr><td>วันที่</td><td>หน้า</td><td>อุปกรณ์ / เครื่องมือ</td><td>ค่าที่วัดได้</td><td>ผ่าน / ไม่ผ่าน</td><td>หลักฐาน (screenshot / ลิงก์รายงาน)</td></tr>
 <tr><td>2026-11-03</td><td>/</td><td>PageSpeed · Mobile</td><td>LCP 4.1s · CLS 0.02 · TBT 350ms</td><td class="bad">ไม่ผ่าน (LCP, TBT)</td><td>ลิงก์รายงาน</td></tr></table>
@@ -78,7 +78,7 @@
 <section class="block"><h2><span class="num">4</span> SEO + AI crawler</h2>
 <p><b>หลักข้อเดียวที่ต้องจำ:</b> AI crawler (GPTBot ของ ChatGPT, ClaudeBot, PerplexityBot) ส่วนใหญ่<b>ไม่รัน JavaScript</b> — เห็นแค่ HTML ที่ server ส่งมา · อะไรที่สร้างหลังโหลด (เช่น เมนู dropdown ตอนนี้) หรือฝังในรูป จะไม่ถูกเห็นเลย</p>
 <p><b>วิธีเช็คแบบง่าย:</b> เปิดหน้า → กด <b>Ctrl+U</b> (View Source) → กด Ctrl+F ค้นหาข้อความหรือลิงก์ที่ต้องการ → ถ้าไม่เจอ แปลว่า crawler ไม่เห็น<br>
-หรือใช้คำสั่ง <code>curl -s https://web.cigblusolutions.com/products | grep -o 'href="/products[^"]*"'</code></p>
+หรือใช้คำสั่ง <code>curl -s https://webtest.cigblusolutions.com/products | grep -o 'href="/products[^"]*"'</code></p>
 <table class="mini"><tr><td>เช็คทุกหน้า</td><td>ผ่านเมื่อ</td></tr>
 <tr><td><code>&lt;title&gt;</code></td><td>ไม่ซ้ำกับหน้าอื่น · ≤ 60 ตัวอักษร · รูปแบบ <code>&lt;ชื่อหน้า&gt; | CIG BluSolutions</code> (ไม่มีชื่อแบรนด์ซ้ำ 2 ครั้ง)</td></tr>
 <tr><td><code>meta description</code></td><td>120–155 ตัวอักษร พูดถึงเนื้อหาหน้านั้นจริง</td></tr>
@@ -104,7 +104,7 @@
 <tr><td><code>robots.txt</code></td><td>อนุญาต AI crawler (ผ่านแล้ว) · บรรทัด Sitemap ชี้โดเมนจริง</td></tr>
 <tr><td><code>sitemap.xml</code></td><td>1 URL ต่อ 1 หน้า · ไม่มีหน้าซ้ำ / template / 404 · ใช้โดเมนจริง</td></tr>
 <tr><td><code>llms.txt</code></td><td>ลิงก์ทุกอันตอบ 200 และตรงกับ sitemap</td></tr>
-<tr><td>staging</td><td>web.cigblusolutions.com ตอบ header <code>X-Robots-Tag: noindex</code> — เช็คด้วย <code>curl -sI https://web.cigblusolutions.com/ | grep -i robots</code></td></tr>
+<tr><td>staging</td><td>webtest.cigblusolutions.com ตอบ header <code>X-Robots-Tag: noindex</code> — เช็คด้วย <code>curl -sI https://webtest.cigblusolutions.com/ | grep -i robots</code></td></tr>
 </table>
 <p><b>หลังย้ายไป www.cigblu.com:</b> ยืนยันโดเมนใน <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a> → ส่ง sitemap → ใช้ "URL Inspection" กับ 6 หน้าด้านบน → ดูรายงาน "Pages" ทุกสัปดาห์ 4 สัปดาห์แรก ว่าไม่มี 404 / redirect error เพิ่ม</p>
 </section>

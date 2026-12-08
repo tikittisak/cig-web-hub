@@ -13,7 +13,7 @@
 
 <main class="wrap">
 <div class="hero">
-<div class="hero-badges"><span class="badge owner-it">IT</span><span class="pill st-wip">รอแก้ 3 จุด</span></div>
+<div class="hero-badges"><span class="badge owner-it">IT</span><span class="pill st-wip">รอแก้ 1 จุด</span></div>
 <h1>เมนูเว็บ (Navigation) + footer + breadcrumb</h1>
 <p class="hero-note">ปัญหาเมนูตอนนี้ + โครงเมนูใหม่ตาม URL ที่ตกลง + หน้าตา desktop/มือถือ + ค่าตั้งที่วางแทนได้ — ทำพร้อมการเปลี่ยน URL</p>
 </div>
@@ -21,21 +21,9 @@
 <p class="legend"><b>P0</b> ต้องแก้ก่อนเปิดตัว/ก่อนรับ lead · <b>P1</b> แก้ก่อนโปรโมตวงกว้าง · <b>P2</b> ปรับปรุงทีหลังได้ — แต่ละข้อบอก <b>ใครทำ</b> · <b>ทำอะไร</b> · <b>ไฟล์</b> · <b>เสร็จเมื่อไร</b></p>
 <div class="ci med">
 <div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
-<div class="ci-title">เมนูย่อยระหว่าง family (quick-nav) ไม่มี Marine</div>
+<div class="ci-title">เมนูย่อยระหว่าง family (quick-nav) ยังไม่มี Marine ในบางหน้า (เช่น /products/refrigeration) — หน้า Coil มีแล้ว</div>
 <p><b>ทำ:</b> เพิ่มลิงก์ Marine ในเมนูย่อยของ Refrigeration, Coil coatings, Air handling units</p>
 <p class="done-when"><b>เสร็จเมื่อ:</b> ทุกหน้า family มีลิงก์ครบ 5 family</p>
-</div>
-<div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
-<div class="ci-title">เมนูยังใช้ URL เก่า/หน้าซ้ำ, ไม่มี Marine และ Data Center, มีลูกศร ▾ ที่ dropdown ว่าง</div>
-<p><b>ทำ:</b> แทนค่าตั้งเมนูด้วยชุดใหม่ในข้อ E ด้านล่าง (วางแทนได้เลย) · ทำ footer ตามข้อ G · breadcrumb ตามข้อ H — ทำพร้อมการเปลี่ยน URL</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> เมนูและ footer ตรงกับข้อ D–H ด้านล่าง และทุกลิงก์ตอบ 200</p>
-</div>
-<div class="ci med">
-<div class="ci-top"><span class="sev med">P1 · แก้ก่อนโปรโมต</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
-<div class="ci-title">ลิงก์ใน dropdown เมนูไม่อยู่ใน HTML (สร้างตอนเอาเมาส์ชี้) — AI crawler และ Google บางส่วนมองไม่เห็นลิงก์สินค้าในเมนู</div>
-<p><b>ทำ:</b> render ลิงก์ dropdown ทั้งหมดตั้งแต่โหลดหน้า แล้วซ่อนด้วย CSS (ดูข้อ F ด้านล่าง)</p>
-<p class="done-when"><b>เสร็จเมื่อ:</b> กด Ctrl+U ที่หน้าไหนก็ได้ แล้วค้นหา <code>/products/marine-hvac</code> เจอ</p>
 </div>
 <div class="ci low">
 <div class="ci-top"><span class="sev low">P2 · ปรับปรุงทีหลังได้</span><span class="who">ใครทำ: IT</span><span class="stt wait">รอ IT</span></div>
@@ -73,6 +61,7 @@
 </style>
 
 <section class="block"><h2><span class="num">A</span> เมนูตอนนี้มีปัญหาอะไร <span class="hint">เช็คเว็บจริง 2026-10-27</span></h2>
+<p><b>อัปเดต 2026-12-08 (webtest.cigblusolutions.com):</b> แก้แล้ว — ลิงก์ dropdown อยู่ใน HTML, เมนูใช้ URL ใหม่, มี Marine HVAC, footer สะกด "Terms of Use" ถูก · ยังค้าง — Engineering ยังกดไม่ไปไหน, ไม่มี Skip to content, Privacy Policy / Terms of Use ยังเป็นข้อความธรรมดา, ยังไม่มี Data Center (หน้ายังไม่มี)</p>
 <table class="mini">
 <tr><td>ปัญหา</td><td>ผล</td></tr>
 <tr><td>ลิงก์ใน dropdown <b>ไม่อยู่ใน HTML</b> — สร้างตอนเอาเมาส์ชี้เท่านั้น</td><td class="bad">Google บางส่วนและ AI crawler (GPTBot, ClaudeBot, PerplexityBot) ไม่รัน JavaScript จึงมองไม่เห็นลิงก์สินค้าทั้งหมดในเมนู</td></tr>
@@ -201,7 +190,7 @@
 </table>
 <p class="small">ทุกชั้นยกเว้นตัวสุดท้ายเป็นลิงก์ · ไม่มีคำซ้ำ (เช่น "Projects / Projects") · ใส่ BreadcrumbList JSON-LD ที่ตรงกับ breadcrumb</p></section>
 
-<section class="block"><h2><span class="num">✓</span> เสร็จแล้ว <span class="hint">ยืนยันบนเว็บจริง 2026-12-08</span></h2><ul class="refs"><li>เมนูหน่วงปิด ~200ms ตอนเอาเมาส์ออก (ใช้ได้ดีแล้ว)</li><li>ปุ่ม ☰ มือถือมี aria-label แล้ว</li></ul></section>
+<section class="block"><h2><span class="num">✓</span> เสร็จแล้ว <span class="hint">ยืนยันบนเว็บจริง 2026-12-08</span></h2><ul class="refs"><li>เมนูหน่วงปิด ~200ms ตอนเอาเมาส์ออก (ใช้ได้ดีแล้ว)</li><li>ปุ่ม ☰ มือถือมี aria-label แล้ว</li><li>เมนูใช้ URL ใหม่ มี Marine แล้ว ไม่มีหน้าซ้ำ (เช็ค webtest 2026-12-08)</li><li>ลิงก์ใน dropdown เมนูอยู่ใน HTML แล้ว (AI crawler / Google เห็นลิงก์สินค้า) (เช็ค webtest 2026-12-08)</li></ul></section>
 <footer class="scaffold-foot">เช็คเว็บจริงล่าสุด 2026-12-08 · ข้อมูลหน้านี้มาจาก <code>_src/cigblu/pages.json</code></footer>
 </main>
 </body></html>

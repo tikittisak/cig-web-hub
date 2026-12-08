@@ -37,9 +37,9 @@
 หน้าที่ URL ตอนนี้ ≠ URL ที่ตกลง สคริปต์เพิ่มการ์ด "เปลี่ยน URL" ให้เอง (ใส่ `dupes` ถ้ามีหน้าซ้ำ)
 
 ## Sync log
-- 2026-12-08: เช็คเว็บทดสอบ (web.cigblusolutions.com) ทุกหน้าอีกรอบ — ไม่พบรายการ update ใหม่จาก IT: sitemap ยังเป็น build 2026-10-22, P0 ทั้ง 13 ข้อยังค้างเหมือนเดิม (ยังไม่มี X-Robots-Tag, หน้า template/Careers mockup/โน้ตภายในยังเปิดอยู่, ฟอร์ม Contact ยังส่งไม่ได้) · ที่เปลี่ยน: http:// จาก 503 เป็น 404 (ยังไม่ redirect) · title หน้า Cold Room และ Smart Solutions ไม่มีชื่อแบรนด์ซ้ำแล้ว (เหลือ 2 หน้า)
+- 2026-12-08: IT ย้ายเว็บทดสอบไป **webtest.cigblusolutions.com** — เช็คทุกหน้าแล้ว ปิดได้ 60+ ข้อ: URL ใหม่ + redirect 308 ครบ, เมนู/sitemap/llms.txt ใหม่, noindex บน webtest, ซ่อนหน้า template/บทความที่มีโน้ต, เอาโน้ตภายในหน้า Contact และ Careers mockup ออก, มีภาษาไทย · P0 เหลือ: เว็บเดิม web.cigblusolutions.com ยังเปิด index, ฟอร์ม Contact รอทดสอบส่งจริง, Privacy Policy, การอนุมัติ 4 ฝ่าย · งานใหม่: canonical 3 หน้าชี้ URL เก่า, breadcrumb แสดง `&nbsp;` 35 หน้า, ภาษาไทยไม่มี URL แยก/hreflang
 - 2026-10-27 (รอบ 2): Ti ยืนยัน claim ทั้งหมด (คงไว้) · 30,000 sq.m = พื้นที่รวม (เอา Pathumthani ออก) · ฟอร์ม CTA IT กำลังทำ · เพิ่มหน้าเมนูเว็บ + คู่มือ IT · ร่างข้อความปุ่มให้ MKT · ระบุวิธีแก้อีเมลใน footer
-- 2026-10-27: เช็คเว็บจริงทุกหน้า (web.cigblusolutions.com) + รวมรายงานทบทวนเว็บ 26 ต.ค. 2569 — IT ขึ้นครบเกือบทุกหน้าแล้ว
+- 2026-10-27: เช็คเว็บจริงทุกหน้า (web.cigblusolutions.com — เว็บทดสอบเดิม) + รวมรายงานทบทวนเว็บ 26 ต.ค. 2569 — IT ขึ้นครบเกือบทุกหน้าแล้ว
   ยังไม่พร้อมเปิดตัว (P0 ค้าง 13 ข้อ) · Ti อนุมัติ URL ใหม่ (`/products/<family>/<รุ่น>`), ระดับ P0/P1/P2, เก็บไฟล์ public ใน hub, ภาษาไทยง่าย
   สร้าง hub ใหม่ทั้งชุดจาก `_src/cigblu/` · ลบ prototype mirror ที่ล้าสมัย (contact, careers, 404, marine) เพราะหน้าจริงขึ้นแล้ว
 - 2026-09-16: เพิ่ม 27 model pages + 4 solution pages จาก `cib-website`

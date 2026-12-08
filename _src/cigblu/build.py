@@ -233,7 +233,7 @@ def dashboard():
          '<div class="hero-badges"><span class="badge tagline">web hub · cigblu.com</span></div>',
          '<h1>CIG BluSolutions — Web Hub</h1>',
          '<p class="hero-note">ที่เดียวสำหรับ IT · MKT · Eng/QA · Sales — แต่ละหน้าเว็บ <strong>ต้องทำอะไร · ใช้ไฟล์ไหน · ใครทำ · เสร็จเมื่อไร</strong></p>',
-         '<p class="hero-sub">เช็คเว็บจริงล่าสุด %s ที่ web.cigblusolutions.com (เว็บทดสอบ) → จะย้ายไป www.cigblu.com · รวมผลจากรายงานทบทวนเว็บ 26 ต.ค. 2569</p>' % CHECKED,
+         '<p class="hero-sub">เช็คเว็บจริงล่าสุด %s ที่ webtest.cigblusolutions.com (เว็บทดสอบ) → จะย้ายไป www.cigblu.com · รวมผลจากรายงานทบทวนเว็บ 26 ต.ค. 2569</p>' % CHECKED,
          '</div>']
     r = DATA.get('round')
     if r:
@@ -341,8 +341,8 @@ def url_map():
         o.append('<tr><td><code>%s</code></td><td>%s</td></tr>' % (esc(a), esc(b)))
     o.append('</table></section>')
     o.append('<section class="block"><h2><span class="num">4</span> โดเมน</h2><ul class="refs">'
-             '<li>ตอนนี้: web.cigblusolutions.com ต้องตอบ <code>X-Robots-Tag: noindex</code> ทุกหน้า</li>'
-             '<li>วัน cutover: <code>web.cigblusolutions.com/*</code> → <code>https://www.cigblu.com/*</code> (path เดิม)</li>'
+             '<li>ตอนนี้: webtest.cigblusolutions.com ตอบ <code>X-Robots-Tag: noindex</code> แล้ว · เว็บทดสอบเดิม web.cigblusolutions.com ต้อง redirect ไป webtest หรือ noindex</li>'
+             '<li>วัน cutover: <code>webtest.cigblusolutions.com/*</code> และ <code>web.cigblusolutions.com/*</code> → <code>https://www.cigblu.com/*</code> (path เดิม)</li>'
              '<li><code>cigblu.com</code> และ <code>http://</code> → <code>https://www.cigblu.com</code></li></ul></section>')
     o.append('<footer class="scaffold-foot">ข้อมูลจาก <code>_src/cigblu/pages.json</code> + <code>redirects-old-site.json</code> · เช็ค %s</footer>\n</main>\n</body></html>\n' % CHECKED)
     return '\n'.join(o)
